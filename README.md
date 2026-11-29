@@ -40,7 +40,15 @@ Open the page in `public/` and change the text. Search for `[TODO` to find every
 
 ## Images
 
-Each panel is exported at up to 2400px on the long edge, plus a 1200px version for phones. Each project also gets a 4:5 grid cover, set in `COVERS` in `scripts/export.py`. Everything below the fold uses `loading="lazy"`.
+The XD PDFs are flattened to 1920px wide, so that is the most detail they hold. The export script never upscales them.
+
+For sharper images, export each board from Adobe XD as a PNG at 2x or 3x (File, Export, PNG, choose the scale) and save it as `source-pdfs/<project-slug>.png`. The script picks the PNG over the PDF automatically and scales every crop to match. Then run `python3 scripts/export.py` and update the `width` and `height` on any image whose size changed.
+
+Each panel is saved as WebP at up to 2400px on the long edge, plus a 1200px version for phones when it is bigger than that. Each project also gets a 4:5 grid cover, set in `COVERS`. Everything below the fold uses `loading="lazy"`.
+
+## Project page template
+
+Every project page uses the same pieces, in this order: title and facts, a full width lead image, a statement (`.statement`), then numbered chapters. Inside a chapter, use `.full` for photos and full compositions, and `.plate` (with `.two` or `.three` for columns) for deliverables like emails, posters, ads and logos. Each page sets its accent color on `<article class="project" style="--accent:...">`.
 
 ## Deploy
 
