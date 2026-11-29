@@ -51,7 +51,7 @@ CROPS = {
     "logo":     ((106, 2190, 1820, 2786), [], False),
     "variants": ((106, 2834, 1820, 3124), [], False),
     "system":   ((106, 3854, 1820, 4286), [], False),
-    "sends":    ((760, 4500, 1920, 5640), [], True),
+    "sends":    ((790, 4500, 1920, 5620), [(905, 5140, 1000, 5182), (1210, 5092, 1500, 5117), (1075, 5318, 1360, 5366), (1500, 5115, 1640, 5150), (1495, 5205, 1600, 5242), (1660, 5245, 1765, 5285)], True),
     "eblast-spec":      ((106, 5884, 642, 6962), [(106, 6800, 642, 6905)], False),
     "eblast-ownership": ((106, 7042, 642, 7982), [(106, 7810, 642, 7905)], False),
     "eblast-transit":   ((694, 5884, 1230, 7302), [(694, 7180, 1230, 7302)], False),
@@ -108,7 +108,7 @@ def main():
             im = board.crop(px(box))
             full = fit(im, MAX_EDGE)
             full.save(os.path.join(d, key + ".webp"), "WEBP", quality=QUALITY, method=6)
-            if max(im.size) > MID_EDGE * SCALE:
+            if max(im.size) > MID_EDGE:
                 fit(im, MID_EDGE).save(os.path.join(d, key + "-1200.webp"), "WEBP", quality=QUALITY, method=6)
             if thumb:
                 fit(im, THUMB_EDGE).save(os.path.join(d, key + "-thumb.webp"), "WEBP", quality=QUALITY, method=6)
