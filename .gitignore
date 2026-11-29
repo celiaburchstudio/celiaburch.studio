@@ -1,0 +1,4 @@
+# Original PDFs stay on your machine. They are never published.
+source-pdfs/
+.render-cache/
+.DS_Store
