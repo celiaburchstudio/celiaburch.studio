@@ -533,3 +533,4 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .portrait.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-grid .portrait.photo { width: 100%; max-width: 17rem; align-self: start; }
 @media (min-width: 56rem) { .about-grid { grid-template-columns: 17rem 1fr; } }
+.band .portrait.photo { width: 100%; max-width: 18rem; }
