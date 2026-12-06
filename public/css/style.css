@@ -492,3 +492,5 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .staged .plate img, .staged .video { box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 30px 60px -24px rgba(0,0,0,.7); }
 
 .staged .next a { background: color-mix(in srgb, var(--stage) 70%, #3a2048); margin-top: clamp(3.5rem, 7vw, 6rem); }
+/* Third piece in a two up plate, same size as the others, centered */
+@media (min-width: 40rem) { .plate.two .span.half { max-width: calc((100% - clamp(1.25rem, 3vw, 2.5rem)) / 2); } }
