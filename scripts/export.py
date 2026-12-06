@@ -101,7 +101,8 @@ PIECES = {
   },
 }
 # Detail crops from those pieces: key -> (piece, box)
-DETAILS = {
+DETAILS = {"200-w-adams": {"detail-halftone": ("email-2", (60, 600, 520, 1060)), "detail-shavings": ("email-2", (995, 880, 1315, 1200))},
+           
   "131-south-dearborn": {
     "masthead":      ("breaking",     (0, 0, 1467, 236)),
     "headline-1":    ("breaking",     (515, 445, 1400, 795)),
