@@ -110,7 +110,8 @@ DETAILS = {
   },
 }
 # Wide lead image: the pieces side by side on a colour field.
-LEAD_SHOWCASE = {"200-w-adams": {"ground": "#6e3287", "size": (2400, 1320), "pad": 96, "gap": 48},
+# style "stage": staggered and tilted pieces bleeding off the bottom (see stage()); default: a flat row.
+LEAD_SHOWCASE = {"200-w-adams": {"style": "stage"},
                  "131-south-dearborn": {"ground": "#564952", "size": (2400, 1320), "pad": 96, "gap": 40}}
 PIECE_COVER = {"131-south-dearborn": ("developing", (0, 0, 1467, 1780)),
                "200-w-adams": ("email-2", (0, 0, 1, 1.25))}  # fractions: top of the green email
@@ -126,6 +127,39 @@ def shadowed(canvas, im, xy, radius=10):
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.size[0] - 1, im.size[1] - 1), radius, fill=255)
     canvas.paste(im, (x, y), mask)
 
+
+
+def stage(pieces, size=(2400, 1350), inner="#5a2a74", outer="#170a20", widths=(600, 700, 600),
+          tops=(330, 150, 330), angles=(5, 0, -5), centers=(0.255, 0.5, 0.745), seed=7):
+    """Staggered hero: the middle piece raised and front, side pieces tilted behind it,
+    all bleeding off the bottom edge, on a softly lit ground with grain."""
+    W, H = size
+    # radial light, centered a little above the middle piece
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    d = np.sqrt(((xx - W * .5) / (W * .62)) ** 2 + ((yy - H * .30) / (H * .95)) ** 2)
+    t = np.clip(d, 0, 1)[..., None] ** 1.2
+    c0 = np.array(Image.new("RGB", (1, 1), inner).getpixel((0, 0)), np.float32)
+    c1 = np.array(Image.new("RGB", (1, 1), outer).getpixel((0, 0)), np.float32)
+    g = c0 * (1 - t) + c1 * t
+    g += np.random.default_rng(seed).normal(0, 3.2, (H, W, 1))  # fine grain, no banding
+    canvas = Image.fromarray(np.clip(g, 0, 255).astype(np.uint8))
+    order = [0, 2, 1]  # sides first, middle on top
+    for i in order:
+        p = pieces[i]
+        w = widths[i]; h = round(p.size[1] * w / p.size[0])
+        im = p.resize((w, h), Image.LANCZOS).convert("RGBA")
+        m = Image.new("L", im.size, 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), 14, fill=255)
+        im.putalpha(m)
+        im = im.rotate(angles[i], resample=Image.BICUBIC, expand=True)
+        x = round(W * centers[i] - im.size[0] / 2); y = tops[i] - (im.size[1] - h) // 2
+        # two layer shadow: soft ambient plus a tighter contact shadow
+        a = im.getchannel("A")
+        for blur, off, op in ((60, 70, 150), (18, 18, 110)):
+            sh = Image.new("L", canvas.size, 0); sh.paste(a.point(lambda v: v * op // 255), (x, y + off))
+            sh = sh.filter(ImageFilter.GaussianBlur(blur))
+            canvas.paste(Image.new("RGB", canvas.size, (14, 4, 20)), (0, 0), sh)
+        canvas.paste(im, (x, y), im)
+    return canvas
 
 
 # Photos inside finished pieces that need a lift: boxes as fractions (x0, y0, x1, y1) of the piece.
@@ -182,6 +216,9 @@ def export_pieces(name):
         outputs[key] = pieces[piece].crop(box)
     if name in LEAD_SHOWCASE:
         cfg = LEAD_SHOWCASE[name]
+    if name in LEAD_SHOWCASE and cfg.get("style") == "stage":
+        outputs["lead"] = stage(list(pieces.values()))
+    elif name in LEAD_SHOWCASE:
         W, H = cfg["size"]
         canvas = Image.new("RGB", (W, H), cfg["ground"])
         h = H - 2 * cfg["pad"]
