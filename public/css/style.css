@@ -554,3 +554,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .card img { filter: grayscale(1) contrast(1.04); transition: filter .5s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .card a:hover img, .card a:focus-visible img { filter: none; }
 }
+
+/* Long carousels: number only tabs so seven sends fit in one row */
+.carousel.many .car-tab .t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.carousel.many .car-tabs { flex-wrap: wrap; }
+.staged .carousel.many .car-tabs { flex-direction: row; }
+.chapter > .media { grid-template-columns: minmax(0, 1fr); }
