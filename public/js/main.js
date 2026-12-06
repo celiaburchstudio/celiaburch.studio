@@ -119,6 +119,7 @@ document.querySelectorAll("[data-carousel]").forEach((car) => {
     if (i === at || !slides[i]) return;
     at = i;
     car.style.setProperty("--ground", slides[i].dataset.ground);
+    car.style.setProperty("--car-ink", slides[i].dataset.ink || "#f6f2ea");
     tabs.forEach((t, k) => t.setAttribute("aria-current", String(k === i)));
     slides.forEach((s, k) => s.inert = k !== i);
     prev.disabled = i === 0; next.disabled = i === slides.length - 1;

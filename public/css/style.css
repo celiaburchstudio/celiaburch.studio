@@ -506,3 +506,22 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .statement div.why { max-width: 46ch; font-size: 1.0625rem; }
 .statement div.why p + p { margin-top: 1em; }
 @media (min-width: 64rem) { .staged .statement.compact { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+
+/* Carousel on the e-blast colors, with the same dry brush strokes, scribbles and graphite */
+.car-slide { background-size: cover; background-position: center; background-repeat: no-repeat; color: var(--slide-ink, #f6f2ea); }
+.paint-1 { background-image: url(../img/work/200-w-adams/paint-1.webp); }
+.paint-2 { background-image: url(../img/work/200-w-adams/paint-2.webp); }
+.paint-3 { background-image: url(../img/work/200-w-adams/paint-3.webp); }
+.car-copy .label, .car-copy p:last-child, .car-copy .num { color: var(--slide-ink, #f6f2ea); }
+.car-copy p:last-child { opacity: .9; }
+.staged .carousel { padding-block: 0; }
+.staged .car-slide { padding-block: 1.25rem; }
+.carousel { color: var(--car-ink, #f6f2ea); }
+.car-tab, .car-arrow { color: var(--car-ink, #f6f2ea); border-color: color-mix(in srgb, var(--car-ink, #f6f2ea) 45%, transparent); }
+.car-tab:hover, .car-arrow:hover:not(:disabled) { border-color: var(--car-ink, #f6f2ea); }
+.car-tab[aria-current="true"] { background: var(--car-ink, #f6f2ea); color: var(--ground); border-color: var(--car-ink, #f6f2ea); }
+.car-tab[aria-current="true"] .num { color: var(--ground); }
+.car-tab .num { color: inherit; }
+.car-tab:focus-visible, .car-arrow:focus-visible, .car-window:focus-visible { outline-color: var(--car-ink, #f6f2ea); }
+.staged .dark-run .car-copy .label, .staged .dark-run .car-copy p:last-child { color: var(--slide-ink, #f6f2ea); }
+.staged .dark-run .car-copy .label { opacity: .85; }
