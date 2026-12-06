@@ -386,7 +386,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .carousel {
   background: var(--ground); color: #f6f2ea; position: relative;
   transition: background-color .7s ease;
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(1.25rem, 2.5vw, 2rem);
 }
 .car-track {
   display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
@@ -403,37 +403,34 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .car-copy .num, .car-tab .num { font-family: var(--serif); font-style: italic; color: #f6f2ea; }
 .car-copy h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; }
 .car-copy p:last-child { color: #d9d2c4; font-size: 1.125rem; line-height: 1.55; }
-.car-piece { position: relative; justify-self: center; width: min(100%, 36rem); }
+.car-piece { position: relative; justify-self: center; width: fit-content; max-width: 100%; }
+/* The whole email, always: height fits the screen, width follows */
 .car-window {
-  height: min(72vh, 46rem); overflow-y: auto; overscroll-behavior-y: auto;
-  border-radius: 10px; background: #fff; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.5) transparent;
+  border-radius: 10px; overflow: hidden; background: #fff;
   box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 50px 90px -30px rgba(0,0,0,.7);
 }
-.car-window img { width: 100%; display: block; }
-.car-window:focus-visible { outline: 3px solid #f6f2ea; outline-offset: 4px; }
+.car-window img { display: block; height: clamp(26rem, calc(100svh - 12.5rem), 62rem); width: auto; max-width: 100%; object-fit: contain; }
 .car-hint {
   position: absolute; left: 50%; bottom: 1rem; translate: -50% 0;
   background: rgba(21, 20, 18, .78); color: #fff; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em;
   padding: 0.5rem 0.9rem; border-radius: 999px; pointer-events: none; transition: opacity .4s;
 }
-.car-hint::after { content: "\2193"; display: inline-block; margin-left: 0.35em; }
-.car-piece.scrolled .car-hint { opacity: 0; }
+.car-hint { opacity: 0; } .car-piece:hover .car-hint { opacity: 1; }
+@media (hover: none) { .car-hint { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .car-hint::after { animation: nudge 1.4s ease-in-out infinite; }
   @supports (animation-timeline: view(inline)) {
     .car-slide { view-timeline: --slide inline; }
     .car-slide > * { animation: slide-focus linear both; animation-timeline: --slide; animation-range: cover 0% cover 100%; }
   }
 }
-@keyframes nudge { 50% { transform: translateY(3px); } }
 @keyframes slide-focus { 0% { opacity: .15; transform: scale(.94); } 35%, 65% { opacity: 1; transform: none; } 100% { opacity: .15; transform: scale(.94); } }
 @media (min-width: 64rem) {
-  .car-slide { grid-template-columns: minmax(16rem, 1fr) minmax(0, 36rem); }
-  .car-piece { justify-self: end; }
+  .car-slide { grid-template-columns: minmax(16rem, 28rem) 1fr; }
+  .car-piece { justify-self: center; }
 }
-@media (max-width: 63.99rem) { .car-window { height: min(64vh, 40rem); } }
+@media (max-width: 63.99rem) { .car-slide { justify-items: center; text-align: left; } .car-copy { justify-self: stretch; } .car-window img { height: clamp(22rem, calc(100svh - 19rem), 46rem); } }
 
-.car-ui { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0; }
+.car-ui { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1rem, 2vw, 1.5rem) var(--gutter) 0; }
 .car-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .car-tab, .car-arrow {
   font: inherit; font-size: 0.9375rem; color: #f6f2ea; background: transparent; cursor: pointer;

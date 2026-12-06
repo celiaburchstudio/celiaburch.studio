@@ -131,9 +131,6 @@ document.querySelectorAll("[data-carousel]").forEach((car) => {
     if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
   });
-  car.querySelectorAll(".car-window").forEach((w) => w.addEventListener("scroll", () => {
-    w.parentElement.classList.toggle("scrolled", w.scrollTop > 40);
-  }, { passive: true }));
   sync();
 });
 
