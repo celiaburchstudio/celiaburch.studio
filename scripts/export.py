@@ -13,13 +13,16 @@ Each panel is cropped, private details are blurred, and it is saved as WebP
 (max 2400px long edge) plus a 1200px version for phones when it is larger
 than that. Grid covers (4:5) are built from COVERS.
 
+Finished pieces (like the 131 South Dearborn emails) go in source-pdfs/<project>/
+and are listed in PIECES, with DETAILS, LEAD_SHOWCASE and PIECE_COVER beside it.
+
 Usage:  python3 scripts/export.py [--only NAME] [--cache DIR]
 Needs:  pdftoppm (poppler) and Pillow with WebP support.
 
 Coordinates are in points on the 1920 pt wide board: (left, top, right, bottom).
 """
 import argparse, os, subprocess, sys
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -43,14 +46,9 @@ CROPS = {
     "poster-2": ((1334, 4534, 1768, 5140), []),
   },
   "200-w-adams": {
-    "lead":     ((0, 0, 1920, 1280), []),
-    "sends":    ((900, 1980, 1920, 3130), [(960, 2930, 1920, 3110)]),
-    "eblast-1": ((106, 3380, 642, 4794), [(106, 4640, 642, 4738)]),
-    "eblast-2": ((694, 3380, 1230, 4794), [(694, 4640, 1230, 4738)]),
-    "eblast-3": ((1282, 3380, 1818, 4794), [(1282, 4640, 1818, 4738)]),
     "ad-1":     ((228, 5250, 928, 5684), []),
     "ad-2":     ((978, 5250, 1702, 5684), []),
-    "ad-3":     ((674, 5734, 1249, 6151), [(895, 6075, 1240, 6135)]),
+    "ad-3":     ((674, 5734, 1249, 6151), []),
   },
   "180-north-lasalle": {
     "lead":     ((0, 0, 1920, 1280), []),
@@ -84,9 +82,97 @@ COVER_GAP = 12
 COVERS = {
   "fulton-market-collection": [(1338, 4594, 1764, 5126)],   # 1035 W Lake poster
   "180-north-lasalle": [(902, 4500, 1798, 5620)],           # five email fan
-  "200-w-adams": [(698, 3384, 1226, 4044)],                 # green email
   "145-south-wells": [(0, 510, 1920, 1300), (646, 1310, 1280, 1700)],  # sign over storefront
 }
+
+
+# Projects supplied as finished pieces rather than XD boards.
+# Files live in source-pdfs/<project>/. Boxes here are in pixels of each file.
+PIECES = {
+  "200-w-adams": {
+    "email-1": (("spec-suite-eblasts.pdf", 1), []),
+    "email-2": (("spec-suite-eblasts.pdf", 2), []),
+    "email-3": (("spec-suite-eblasts.pdf", 3), []),
+  },
+  "131-south-dearborn": {
+    "breaking":     ("breaking.webp",     [(35, 1850, 1040, 1922)]),
+    "developing":   ("developing.webp",   [(45, 1850, 1050, 1922)]),
+    "on-the-scene": ("on-the-scene.webp", [(35, 1860, 960, 1927)]),
+  },
+}
+# Detail crops from those pieces: key -> (piece, box)
+DETAILS = {
+  "131-south-dearborn": {
+    "masthead":      ("breaking",     (0, 0, 1467, 236)),
+    "headline-1":    ("breaking",     (515, 445, 1400, 795)),
+    "headline-2":    ("developing",   (75, 435, 905, 865)),
+    "headline-3":    ("on-the-scene", (55, 405, 765, 845)),
+  },
+}
+# Wide lead image: the pieces side by side on a colour field.
+LEAD_SHOWCASE = {"200-w-adams": {"ground": "#6e3287", "size": (2400, 1320), "pad": 96, "gap": 48},
+                 "131-south-dearborn": {"ground": "#564952", "size": (2400, 1320), "pad": 96, "gap": 40}}
+PIECE_COVER = {"131-south-dearborn": ("developing", (0, 0, 1467, 1780)),
+               "200-w-adams": ("email-2", (0, 0, 1, 1.25))}  # fractions: top of the green email
+
+
+def shadowed(canvas, im, xy, radius=10):
+    x, y = xy
+    shadow = Image.new("L", canvas.size, 0)
+    ImageDraw.Draw(shadow).rounded_rectangle((x + 6, y + 22, x + im.size[0] - 6, y + im.size[1] + 22), radius, fill=120)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(24))
+    canvas.paste(Image.new("RGB", canvas.size, (20, 14, 18)), (0, 0), shadow)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.size[0] - 1, im.size[1] - 1), radius, fill=255)
+    canvas.paste(im, (x, y), mask)
+
+
+def export_pieces(name):
+    d = os.path.join(OUT, name)
+    os.makedirs(d, exist_ok=True)
+    pieces = {}
+    for key, (fname, blurs) in PIECES[name].items():
+        if isinstance(fname, tuple):  # (pdf, page): vector source, render it sharp at 300 dpi
+            pdf, page = fname
+            out = os.path.join(SRC, name, f".{os.path.splitext(pdf)[0]}-p{page}")
+            if not os.path.exists(out + ".png"):
+                subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", "-f", str(page), "-l", str(page),
+                                os.path.join(SRC, name, pdf), out], check=True)
+            im = fit(Image.open(out + ".png").convert("RGB"), MAX_EDGE)
+        else:
+            im = Image.open(os.path.join(SRC, name, fname)).convert("RGB")
+        for box in blurs:
+            im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(16)), box[:2])
+        pieces[key] = im
+    outputs = dict(pieces)
+    for key, (piece, box) in DETAILS.get(name, {}).items():
+        outputs[key] = pieces[piece].crop(box)
+    if name in LEAD_SHOWCASE:
+        cfg = LEAD_SHOWCASE[name]
+        W, H = cfg["size"]
+        canvas = Image.new("RGB", (W, H), cfg["ground"])
+        h = H - 2 * cfg["pad"]
+        row = [p.resize((round(p.size[0] * h / p.size[1]), h), Image.LANCZOS) for p in pieces.values()]
+        x = (W - sum(r.size[0] for r in row) - cfg["gap"] * (len(row) - 1)) // 2
+        for r in row:
+            shadowed(canvas, r, (x, cfg["pad"]))
+            x += r.size[0] + cfg["gap"]
+        outputs["lead"] = canvas
+    for key, im in outputs.items():
+        full = fit(im, MAX_EDGE)
+        save(full, os.path.join(d, key + ".webp"))
+        if max(full.size) > MID_EDGE:
+            save(fit(im, MID_EDGE), os.path.join(d, key + "-1200.webp"))
+        print(f"  {key}.webp {full.size[0]}x{full.size[1]}")
+    if name in PIECE_COVER:
+        piece, box = PIECE_COVER[name]
+        src = pieces[piece]
+        if all(v <= 1.25 for v in box):  # fractions of the piece width
+            w = src.size[0]; box = tuple(round(v * w) for v in box)
+        cover = ImageOps.fit(src.crop(box), (1200, 1500), Image.LANCZOS)
+        save(cover, os.path.join(d, "cover.webp"))
+        save(cover.resize((720, 900), Image.LANCZOS), os.path.join(d, "cover-thumb.webp"))
+        print("  cover.webp 1200x1500")
 
 
 def load_board(name, cache):
@@ -139,6 +225,10 @@ def main():
     ap.add_argument("--only")
     a = ap.parse_args()
     os.makedirs(a.cache, exist_ok=True)
+    for name in PIECES:
+        if not a.only or a.only == name:
+            print(name)
+            export_pieces(name)
     for name, crops in CROPS.items():
         if a.only and a.only != name:
             continue
