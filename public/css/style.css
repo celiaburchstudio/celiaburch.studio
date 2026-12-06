@@ -472,7 +472,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .project-hero.compact .facts { border-left: 1px solid var(--line); padding-left: 2rem; }
 }
 .staged .dark-run {
-  --accent: #c9a3e0; --plate: transparent; --line: rgba(243, 238, 230, .16);
+  --accent: var(--dark-accent, #c9a3e0); --plate: transparent; --line: rgba(243, 238, 230, .16);
   background: var(--stage); color: #f3eee6;
 }
 .staged .dark-run .label, .staged .dark-run figcaption, .staged .dark-run .chapter-head p, .staged .dark-run .why { color: #bdb3c4; }
