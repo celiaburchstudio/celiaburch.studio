@@ -95,11 +95,13 @@ PIECES = {
     "email-3": (("spec-suite-eblasts.pdf", 3), []),
   },
   "131-south-dearborn": {
-    "breaking":     ("breaking.webp",     [(35, 1850, 1040, 1922)]),
-    "developing":   ("developing.webp",   [(45, 1850, 1050, 1922)]),
-    "on-the-scene": ("on-the-scene.webp", [(35, 1860, 960, 1927)]),
+    "breaking":     ("breaking.webp",     []),
+    "developing":   ("developing.webp",   []),
+    "on-the-scene": ("on-the-scene.webp", []),
   },
 }
+# Cut pieces off at this y (piece pixels): drops the contact footer below the gold rule.
+PIECE_TRIM = {"131-south-dearborn": {"breaking": 1785, "developing": 1785, "on-the-scene": 1804}}
 # Detail crops from those pieces: key -> (piece, box)
 DETAILS = {
   "131-south-dearborn": {
@@ -111,10 +113,13 @@ DETAILS = {
 }
 # Wide lead image: the pieces side by side on a colour field.
 # style "stage": staggered and tilted pieces bleeding off the bottom (see stage()); default: a flat row.
+# 131: the three whole emails fanned out on plum, Stay Classy in front.
+STAGE_131 = dict(order=("developing", "breaking", "on-the-scene"), inner="#6e5b67", outer="#2a2027",
+                 widths=(680, 780, 680), tops=(230, 110, 230), angles=(5, 0, -5), centers=(0.215, 0.5, 0.785))
 LEAD_SHOWCASE = {"200-w-adams": {"style": "stage"},
-                 "131-south-dearborn": {"ground": "#564952", "size": (2400, 1320), "pad": 96, "gap": 40}}
-# Wide home page feature: one whole piece, centered on a lit ground (piece, ground inner, ground outer)
-FEATURE = {"131-south-dearborn": ("breaking", "#6e5b67", "#2e252b")}
+                 "131-south-dearborn": {"style": "stage", "size": (2400, 1320), **STAGE_131}}
+# Wide home page feature (5:3), built the same way
+FEATURE = {"131-south-dearborn": {"size": (2400, 1440), **STAGE_131, "tops": (300, 150, 300)}}
 PIECE_COVER = {"131-south-dearborn": ("developing", (0, 0, 1467, 1780)),
                "200-w-adams": ("email-2", (0, 0, 1, 1.25))}  # fractions: top of the green email
 
@@ -239,6 +244,8 @@ def export_pieces(name):
             w, h = im.size
             box = (round(fx[0] * w), round(fx[1] * h), round(fx[2] * w), round(fx[3] * h))
             im.paste(enhance_photo(im.crop(box)), box[:2])
+        if key in PIECE_TRIM.get(name, {}):
+            im = im.crop((0, 0, im.size[0], PIECE_TRIM[name][key]))
         for box in blurs:
             im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(16)), box[:2])
         pieces[key] = im
@@ -248,7 +255,9 @@ def export_pieces(name):
     if name in LEAD_SHOWCASE:
         cfg = LEAD_SHOWCASE[name]
     if name in LEAD_SHOWCASE and cfg.get("style") == "stage":
-        outputs["lead"] = stage(list(pieces.values()))
+        kw = {k: v for k, v in cfg.items() if k not in ("style", "order")}
+        order = cfg.get("order") or list(pieces)
+        outputs["lead"] = stage([pieces[k] for k in order], **kw)
     elif name in LEAD_SHOWCASE:
         W, H = cfg["size"]
         canvas = Image.new("RGB", (W, H), cfg["ground"])
@@ -270,9 +279,8 @@ def export_pieces(name):
             save(fit(im, MID_EDGE), os.path.join(d, key + "-1200.webp"))
         print(f"  {key}.webp {full.size[0]}x{full.size[1]}")
     if name in FEATURE:
-        piece, inner, outer = FEATURE[name]
-        f = stage([pieces[piece]], size=(2400, 1440), inner=inner, outer=outer, widths=(None,),
-                  tops=(110,), angles=(0,), centers=(0.5,), fit_height=1220)
+        cfg = FEATURE[name]
+        f = stage([pieces[k] for k in cfg["order"]], **{k: v for k, v in cfg.items() if k != "order"})
         save(f, os.path.join(d, "feature.webp"))
         save(fit(f, MID_EDGE), os.path.join(d, "feature-1200.webp"))
         print(f"  feature.webp {f.size[0]}x{f.size[1]}")
