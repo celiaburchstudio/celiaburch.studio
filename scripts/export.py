@@ -21,8 +21,9 @@ Needs:  pdftoppm (poppler) and Pillow with WebP support.
 
 Coordinates are in points on the 1920 pt wide board: (left, top, right, bottom).
 """
+import numpy as np
 import argparse, os, subprocess, sys
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,6 +31,10 @@ SRC = os.path.join(ROOT, "source-pdfs")
 OUT = os.path.join(ROOT, "public", "img", "work")
 BOARD_WIDTH = 1920  # pt
 MAX_EDGE = 2400
+# Tall pieces (emails, longer than 2:1) are shown large in a scroll through, so they keep
+# enough width for sharp retina display: 3400px long edge, about 1300px wide.
+TALL_EDGE = 3400
+TALL_MID_WIDTH = 720
 MID_EDGE = 1200
 QUALITY = 90
 
@@ -46,9 +51,9 @@ CROPS = {
     "poster-2": ((1334, 4534, 1768, 5140), []),
   },
   "200-w-adams": {
-    "ad-1":     ((228, 5250, 928, 5684), []),
-    "ad-2":     ((978, 5250, 1702, 5684), []),
-    "ad-3":     ((674, 5734, 1249, 6151), []),
+    "ad-1":     ((230, 5266, 926, 5658), []),
+    
+    
   },
   "180-north-lasalle": {
     "lead":     ((0, 0, 1920, 1280), []),
@@ -127,6 +132,34 @@ def shadowed(canvas, im, xy, radius=10):
     canvas.paste(im, (x, y), mask)
 
 
+
+# Photos inside finished pieces that need a lift: boxes as fractions (x0, y0, x1, y1) of the piece.
+# Levels, a third of any color cast removed, midtones lifted (never darkened), a gentle S curve,
+# a touch more color and light sharpening. Only the photo is touched, never type or brand color.
+PHOTO_FIX = {
+    "200-w-adams": {k: [(0, 0.5683, 1, 0.8320)] for k in ("email-1", "email-2", "email-3")},
+}
+
+
+def enhance_photo(im, target=0.5, sat=1.12):
+    a = np.asarray(im).astype(np.float32) / 255
+    lum = a @ np.array([.2126, .7152, .0722], np.float32)
+    lo, hi = np.percentile(lum, 0.5), np.percentile(lum, 99.6)
+    a = np.clip((a - lo) / max(hi - lo, 1e-3), 0, 1)           # levels
+    l2 = a @ np.array([.2126, .7152, .0722], np.float32)
+    m = (l2 > .25) & (l2 < .85)
+    mean = a[m].mean(0); gain = (mean.mean() / mean) ** 0.35   # take a third of any color cast out
+    a = np.clip(a * gain, 0, 1)
+    med = np.median(a @ np.array([.2126, .7152, .0722], np.float32))
+    g = np.clip(np.log(target) / np.log(max(med, 1e-3)), 0.74, 0.85)
+    a = a ** g                                                  # lift midtones toward target
+    a = a * 0.78 + (a * a * (3 - 2 * a)) * 0.22                    # gentle S curve keeps punch
+    out = Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
+    out = ImageEnhance.Color(out).enhance(sat)
+    out = out.filter(ImageFilter.UnsharpMask(radius=1.6, percent=40, threshold=2))
+    return out
+
+
 def export_pieces(name):
     d = os.path.join(OUT, name)
     os.makedirs(d, exist_ok=True)
@@ -138,9 +171,14 @@ def export_pieces(name):
             if not os.path.exists(out + ".png"):
                 subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", "-f", str(page), "-l", str(page),
                                 os.path.join(SRC, name, pdf), out], check=True)
-            im = fit(Image.open(out + ".png").convert("RGB"), MAX_EDGE)
+            im = Image.open(out + ".png").convert("RGB")
+            im = fit(im, TALL_EDGE if im.size[1] > 2 * im.size[0] else MAX_EDGE)
         else:
             im = Image.open(os.path.join(SRC, name, fname)).convert("RGB")
+        for fx in PHOTO_FIX.get(name, {}).get(key, []):
+            w, h = im.size
+            box = (round(fx[0] * w), round(fx[1] * h), round(fx[2] * w), round(fx[3] * h))
+            im.paste(enhance_photo(im.crop(box)), box[:2])
         for box in blurs:
             im.paste(im.crop(box).filter(ImageFilter.GaussianBlur(16)), box[:2])
         pieces[key] = im
@@ -159,9 +197,13 @@ def export_pieces(name):
             x += r.size[0] + cfg["gap"]
         outputs["lead"] = canvas
     for key, im in outputs.items():
-        full = fit(im, MAX_EDGE)
+        tall = im.size[1] > 2 * im.size[0]
+        full = fit(im, TALL_EDGE if tall else MAX_EDGE)
         save(full, os.path.join(d, key + ".webp"))
-        if max(full.size) > MID_EDGE:
+        if tall:
+            mid = im.resize((TALL_MID_WIDTH, round(im.size[1] * TALL_MID_WIDTH / im.size[0])), Image.LANCZOS)
+            save(mid, os.path.join(d, key + "-1200.webp"))
+        elif max(full.size) > MID_EDGE:
             save(fit(im, MID_EDGE), os.path.join(d, key + "-1200.webp"))
         print(f"  {key}.webp {full.size[0]}x{full.size[1]}")
     if name in PIECE_COVER:

@@ -37,5 +37,104 @@ if (filters) {
   });
 }
 
+// Project pages: open any piece full screen. Tall emails scroll, arrows step through.
+const pieces = [...document.querySelectorAll(".project figure img")];
+if (pieces.length && "HTMLDialogElement" in window) {
+  const box = document.createElement("dialog");
+  box.className = "lightbox";
+  box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML = `
+    <div class="lb-bar"><span class="lb-count" aria-live="polite"></span>
+      <div class="lb-nav">
+        <button class="lb-btn" data-step="-1" type="button" aria-label="Previous image">&larr;</button>
+        <button class="lb-btn" data-step="1" type="button" aria-label="Next image">&rarr;</button>
+        <button class="lb-btn" data-close type="button">Close</button>
+      </div></div>
+    <div class="lb-stage"><img alt=""></div>
+    <p class="lb-caption"></p>`;
+  document.body.append(box);
+  const stage = box.querySelector(".lb-stage");
+  const big = stage.querySelector("img");
+  const count = box.querySelector(".lb-count");
+  const caption = box.querySelector(".lb-caption");
+  let at = 0, opener = null;
+
+  const show = (i) => {
+    at = (i + pieces.length) % pieces.length;
+    const src = pieces[at];
+    big.src = src.getAttribute("src");
+    big.alt = src.alt;
+    big.width = src.width; big.height = src.height;
+    const ratio = src.naturalHeight / src.naturalWidth || src.getAttribute("height") / src.getAttribute("width");
+    stage.classList.toggle("tall", ratio > 1.6);
+    stage.scrollTop = 0;
+    big.style.animation = "none"; big.offsetWidth; big.style.animation = "";
+    const cap = src.closest("figure").querySelector("figcaption");
+    caption.textContent = cap ? cap.textContent.replace(/^(\d{2})(?=\S)/, "$1  ") : src.alt;
+    count.innerHTML = `<span class="num">${String(at + 1).padStart(2, "0")}</span> of ${String(pieces.length).padStart(2, "0")}`;
+  };
+
+  pieces.forEach((img, i) => {
+    img.dataset.zoom = "";
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    img.setAttribute("aria-label", `View larger: ${img.alt}`);
+    const open = () => { opener = img; show(i); box.showModal(); box.querySelector("[data-close]").focus(); };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+
+  box.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step) return show(at + Number(step.dataset.step));
+    if (e.target.closest("[data-close]") || e.target === stage || e.target === box) box.close();
+  });
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+  });
+  let x0 = null;
+  stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 60) show(at + (dx < 0 ? 1 : -1));
+  });
+  box.addEventListener("close", () => { if (opener) opener.focus(); });
+}
+
+// Looping ads: play only while on screen, never on their own with reduced motion. Always pausable.
+const clips = document.querySelectorAll(".video video");
+if (clips.length) {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const icon = { pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>',
+                 play: '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>' };
+  clips.forEach((v) => {
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "vid-toggle";
+    const set = (playing) => {
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+      btn.innerHTML = playing ? icon.pause : icon.play;
+    };
+    v.dataset.wanted = still ? "no" : "yes";
+    set(false);
+    btn.addEventListener("click", () => {
+      if (v.paused) { v.dataset.wanted = "yes"; v.play(); } else { v.dataset.wanted = "no"; v.pause(); }
+    });
+    v.addEventListener("play", () => set(true));
+    v.addEventListener("pause", () => set(false));
+    v.parentElement.append(btn);
+  });
+  if ("IntersectionObserver" in window) {
+    const vo = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const v = e.target;
+      if (e.isIntersecting && v.dataset.wanted === "yes") { v.preload = "auto"; v.play().catch(() => {}); }
+      else if (!e.isIntersecting) v.pause();
+    }), { threshold: 0.35 });
+    clips.forEach((v) => vo.observe(v));
+  }
+}
+
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
