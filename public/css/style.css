@@ -503,3 +503,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .staged .car-tabs { flex-direction: column; align-items: flex-start; }
 }
 @media (min-width: 64rem) { .staged .car-copy { align-self: start; padding-top: clamp(2rem, 12vh, 7rem); } }
+.statement div.why { max-width: 46ch; font-size: 1.0625rem; }
+.statement div.why p + p { margin-top: 1em; }
+@media (min-width: 64rem) { .staged .statement.compact { grid-template-columns: 1fr 1.1fr; align-items: start; } }
