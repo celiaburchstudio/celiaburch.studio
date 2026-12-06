@@ -491,16 +491,4 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .staged .chapter > .media:has(> .carousel) { padding-block: 0; }
 .staged .plate img, .staged .video { box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 30px 60px -24px rgba(0,0,0,.7); }
 
-/* System strip: two detail crops plus the palette */
-.system { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
-.system figure img { width: 100%; border-radius: 10px; }
-.swatches.five { grid-template-columns: repeat(5, 1fr); margin: 0; }
-.swatches.five .swatch { min-height: clamp(6rem, 10vw, 9rem); }
-@media (min-width: 64rem) {
-  .system { grid-template-columns: 1.5fr 1fr; grid-template-areas: "a b" "a s"; align-items: start; }
-  .system .sys-a { grid-area: a; } .system .sys-b { grid-area: b; } .system .swatches { grid-area: s; grid-template-columns: repeat(3, 1fr); }
-  .system .swatches .swatch:nth-child(4), .system .swatches .swatch:nth-child(5) { grid-column: span 1; }
-}
-@media (max-width: 39.99rem) { .swatches.five { grid-template-columns: repeat(2, 1fr); } }
-
 .staged .next a { background: color-mix(in srgb, var(--stage) 70%, #3a2048); margin-top: clamp(3.5rem, 7vw, 6rem); }
