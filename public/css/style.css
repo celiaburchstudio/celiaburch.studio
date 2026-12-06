@@ -560,3 +560,22 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .carousel.many .car-tabs { flex-wrap: wrap; }
 .staged .carousel.many .car-tabs { flex-direction: row; }
 .chapter > .media { grid-template-columns: minmax(0, 1fr); }
+
+/* Type specimens (180 North LaSalle) */
+@font-face { font-family: "Playfair Display"; src: url("/fonts/playfair-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Poppins"; src: url("/fonts/poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+.specimens { display: grid; gap: clamp(0.5rem, 1.5vw, 1rem); }
+@media (min-width: 48rem) { .specimens { grid-template-columns: 1fr 1fr; } }
+.specimen { background: #f3f1eb; color: #1a1e1d; border-radius: var(--radius-sm); padding: clamp(1.25rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: clamp(1rem, 2.5vw, 1.75rem); min-width: 0; }
+.specimen .aa { font-size: clamp(5rem, 11vw, 9rem); line-height: .9; }
+.specimen .serif-face { font-family: "Playfair Display", Georgia, serif; font-weight: 400; }
+.specimen .sans-face { font-family: "Poppins", system-ui, sans-serif; }
+.specimen .sans-face.aa { font-weight: 600; letter-spacing: -.02em; }
+.specimen .line { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.15; margin: 0; }
+.specimen .line em { font-style: normal; color: #8a7843; }
+.specimen .body { font-size: .9375rem; line-height: 1.6; margin: 0; max-width: 30rem; }
+.specimen .btn180 { align-self: flex-start; border: 2px solid #1a1e1d; padding: .7rem 1.1rem; font: 600 .875rem/1 "Poppins", system-ui, sans-serif; letter-spacing: .08em; }
+.specimen .chars { font-size: clamp(1rem, 1.8vw, 1.25rem); letter-spacing: .02em; margin: 0; overflow-wrap: anywhere; color: #4a4f4d; }
+.specimen .spec-label { margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(26,30,29,.15); font: .8125rem/1.5 "Poppins", system-ui, sans-serif; }
+.specimen .spec-label b { display: block; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: .75rem; }
