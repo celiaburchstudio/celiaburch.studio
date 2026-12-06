@@ -129,8 +129,8 @@ def shadowed(canvas, im, xy, radius=10):
 
 
 
-def stage(pieces, size=(2400, 1350), inner="#5a2a74", outer="#170a20", widths=(600, 700, 600),
-          tops=(330, 150, 330), angles=(5, 0, -5), centers=(0.255, 0.5, 0.745), seed=7):
+def stage(pieces, size=(2400, 1260), inner="#5a2a74", outer="#170a20", widths=(600, 700, 600),
+          tops=(200, 64, 200), angles=(5, 0, -5), centers=(0.255, 0.5, 0.745), seed=7):
     """Staggered hero: the middle piece raised and front, side pieces tilted behind it,
     all bleeding off the bottom edge, on a softly lit ground with grain."""
     W, H = size

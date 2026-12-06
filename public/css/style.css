@@ -463,9 +463,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .js .plate.reveal .clip { opacity: 1; transform: none; } }
 
 /* Staged layout (200 W. Adams): compact intro, then one continuous dark run to the end */
-.project-hero.compact { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.75rem, 3.5vw, 2.75rem); display: grid; gap: 2rem; }
-.project-hero.compact h1 { font-size: clamp(3rem, 8vw, 7rem); margin-top: 1rem; }
-.project-hero.compact .summary { margin-top: 1.25rem; }
+.project-hero.compact { padding-block: clamp(1rem, 2.5vw, 2rem) clamp(1.25rem, 2.5vw, 2rem); display: grid; gap: 1.25rem 2rem; }
+.project-hero.compact h1 { font-size: clamp(2.75rem, 6.5vw, 5.75rem); margin-top: 0.5rem; }
+.project-hero.compact .summary { margin-top: 0.75rem; }
 .project-hero.compact .facts { margin-top: 0; padding-top: 0; border-top: 0; grid-template-columns: 1fr; gap: 1rem; }
 @media (min-width: 64rem) {
   .project-hero.compact { grid-template-columns: 1fr minmax(15rem, 20rem); align-items: end; }
@@ -477,11 +477,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 }
 .staged .dark-run .label, .staged .dark-run figcaption, .staged .dark-run .chapter-head p, .staged .dark-run .why { color: #bdb3c4; }
 .staged .lead .full { background: var(--stage); }
-.staged .statement.compact { padding-top: clamp(2rem, 4vw, 3.5rem); padding-bottom: clamp(1rem, 2vw, 2rem); }
+.staged .statement.compact { padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 0; }
 .staged .statement.compact .big { font-size: clamp(2rem, 4.4vw, 4rem); }
 
 /* Slim chapter heads: one line of label, headline and note */
-.staged .chapter { padding-top: clamp(3.5rem, 7vw, 6rem); }
+.staged .chapter { padding-top: clamp(2.5rem, 5vw, 4rem); }
 .staged .chapter-head { display: grid; grid-template-columns: 1fr; gap: 0.6rem; margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
 .staged .chapter-head .label { grid-column: 1 / -1; }
 @media (min-width: 64rem) { .staged .chapter-head { grid-template-columns: auto 1fr; align-items: baseline; column-gap: 2rem; } .staged .chapter-head p { justify-self: start; } }
@@ -494,3 +494,12 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .staged .next a { background: color-mix(in srgb, var(--stage) 70%, #3a2048); margin-top: clamp(3.5rem, 7vw, 6rem); }
 /* Third piece in a two up plate, same size as the others, centered */
 @media (min-width: 40rem) { .plate.two .span.half { max-width: calc((100% - clamp(1.25rem, 3vw, 2.5rem)) / 2); } }
+
+/* Staged carousel: emails as tall as the screen allows, controls tucked under the copy */
+@media (min-width: 64rem) {
+  .staged .carousel { padding-block: 1.25rem; }
+  .staged .car-window img { height: clamp(28rem, calc(100svh - 7.5rem), 70rem); }
+  .staged .car-ui { position: absolute; left: 0; bottom: 1.75rem; width: calc(var(--gutter) + 28rem); padding: 0 0 0 var(--gutter); flex-direction: column; align-items: flex-start; }
+  .staged .car-tabs { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 64rem) { .staged .car-copy { align-self: start; padding-top: clamp(2rem, 12vh, 7rem); } }
