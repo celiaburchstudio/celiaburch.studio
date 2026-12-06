@@ -136,7 +136,7 @@ p { text-wrap: pretty; }
 
 /* Project grid */
 .grid { display: grid; gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 2.5vw, 2rem); }
-@media (min-width: 48rem) { .grid { grid-template-columns: 1fr 1fr; } .grid .card:not(.featured):nth-child(odd) { margin-top: clamp(3rem, 8vw, 7rem); } }
+@media (min-width: 48rem) { .grid { grid-template-columns: 1fr 1fr; } .grid .card:not(.featured):nth-child(even) { margin-top: clamp(3rem, 8vw, 7rem); } }
 .card a { display: block; text-decoration: none; }
 .card .frame { overflow: hidden; border-radius: var(--radius); background: var(--bg-2); aspect-ratio: 4 / 5; }
 .card img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
