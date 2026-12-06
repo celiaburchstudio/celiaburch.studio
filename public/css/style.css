@@ -281,7 +281,7 @@ figcaption .num { font-family: var(--serif); font-style: italic; color: var(--ac
 
 /* Featured project: full width at the top of the grid */
 .card.featured { grid-column: 1 / -1; }
-.card.featured .frame { aspect-ratio: 20 / 11; }
+.card.featured .frame { aspect-ratio: 5 / 3; }
 .card.featured img { object-position: center; }
 .card.featured h3 { font-size: clamp(1.75rem, 3.6vw, 3rem); }
 .card.featured h3 .serif { color: var(--ink-2); }

@@ -113,6 +113,8 @@ DETAILS = {
 # style "stage": staggered and tilted pieces bleeding off the bottom (see stage()); default: a flat row.
 LEAD_SHOWCASE = {"200-w-adams": {"style": "stage"},
                  "131-south-dearborn": {"ground": "#564952", "size": (2400, 1320), "pad": 96, "gap": 40}}
+# Wide home page feature image cut from one piece: (piece, box in piece pixels)
+FEATURE = {"131-south-dearborn": ("breaking", (0, 170, 1467, 1050))}
 PIECE_COVER = {"131-south-dearborn": ("developing", (0, 0, 1467, 1780)),
                "200-w-adams": ("email-2", (0, 0, 1, 1.25))}  # fractions: top of the green email
 
@@ -264,6 +266,12 @@ def export_pieces(name):
         elif max(full.size) > MID_EDGE:
             save(fit(im, MID_EDGE), os.path.join(d, key + "-1200.webp"))
         print(f"  {key}.webp {full.size[0]}x{full.size[1]}")
+    if name in FEATURE:
+        piece, box = FEATURE[name]
+        f = pieces[piece].crop(box)
+        save(f, os.path.join(d, "feature.webp"))
+        save(fit(f, MID_EDGE), os.path.join(d, "feature-1200.webp"))
+        print(f"  feature.webp {f.size[0]}x{f.size[1]}")
     if name in PIECE_COVER:
         piece, box = PIECE_COVER[name]
         src = pieces[piece]
