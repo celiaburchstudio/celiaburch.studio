@@ -380,35 +380,75 @@ html:has(.lightbox[open]) { overflow: hidden; }
 @media (max-width: 47.99rem) { .next-cover { justify-self: start; max-width: 16rem; } }
 .project .next a > span:first-child { display: grid; gap: 0.75rem; }
 
-/* Scroll through: one full bleed scene per piece, copy stays put while the piece scrolls past */
-.chapter > .media:has(> .scrolly) { padding: 0; background: none; gap: 0; }
-.scene {
-  background: var(--ground); color: #f6f2ea;
-  display: grid; gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(3.5rem, 9vw, 8rem) var(--gutter);
-  transition: background-color .6s;
+/* Carousel: one full bleed stage, the ground color follows the active slide.
+   Each piece sits in a window that scrolls on its own, so the page stays short. */
+.chapter > .media:has(> .carousel) { padding: 0; background: none; gap: 0; }
+.carousel {
+  background: var(--ground); color: #f6f2ea; position: relative;
+  transition: background-color .7s ease;
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
 }
-.scene-copy { align-self: start; display: grid; gap: 1rem; max-width: 26rem; }
-.scene-copy .label { color: #d9d2c4; }
-.scene-copy .num { color: #f6f2ea; }
-.scene-copy h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4.4vw, 3.75rem); line-height: 1.04; letter-spacing: -0.025em; }
-.scene-copy p:last-child { color: #d9d2c4; font-size: 1.125rem; line-height: 1.55; }
-.scene-piece { justify-self: center; width: min(100%, 40rem); }
-.scene-piece img { width: 100%; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 40px 80px -30px rgba(0,0,0,.65); }
-@media (min-width: 64rem) {
-  .scene { grid-template-columns: minmax(16rem, 1fr) minmax(0, 40rem); align-items: start; }
-  .scene-copy { position: sticky; top: calc(50vh - 8rem); }
-  .scene-piece { justify-self: end; }
+.car-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
 }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide {
+  scroll-snap-align: start; scroll-snap-stop: always;
+  display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: center;
+  padding-inline: var(--gutter);
+}
+.car-copy { display: grid; gap: 1rem; max-width: 28rem; }
+.car-copy .label { color: #d9d2c4; }
+.car-copy .num, .car-tab .num { font-family: var(--serif); font-style: italic; color: #f6f2ea; }
+.car-copy h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -0.025em; }
+.car-copy p:last-child { color: #d9d2c4; font-size: 1.125rem; line-height: 1.55; }
+.car-piece { position: relative; justify-self: center; width: min(100%, 36rem); }
+.car-window {
+  height: min(72vh, 46rem); overflow-y: auto; overscroll-behavior-y: auto;
+  border-radius: 10px; background: #fff; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.5) transparent;
+  box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 50px 90px -30px rgba(0,0,0,.7);
+}
+.car-window img { width: 100%; display: block; }
+.car-window:focus-visible { outline: 3px solid #f6f2ea; outline-offset: 4px; }
+.car-hint {
+  position: absolute; left: 50%; bottom: 1rem; translate: -50% 0;
+  background: rgba(21, 20, 18, .78); color: #fff; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.02em;
+  padding: 0.5rem 0.9rem; border-radius: 999px; pointer-events: none; transition: opacity .4s;
+}
+.car-hint::after { content: "\2193"; display: inline-block; margin-left: 0.35em; }
+.car-piece.scrolled .car-hint { opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .scene-piece img { animation: piece-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    .scene-copy { animation: copy-in linear both; animation-timeline: view(); animation-range: entry 10% entry 50%; }
+  .car-hint::after { animation: nudge 1.4s ease-in-out infinite; }
+  @supports (animation-timeline: view(inline)) {
+    .car-slide { view-timeline: --slide inline; }
+    .car-slide > * { animation: slide-focus linear both; animation-timeline: --slide; animation-range: cover 0% cover 100%; }
   }
 }
-@keyframes piece-rise { from { transform: translateY(8vh) scale(.96); opacity: .4; } to { transform: none; opacity: 1; } }
-@keyframes copy-in { from { opacity: 0; transform: translateY(2rem); } to { opacity: 1; transform: none; } }
-.js .project .scene-piece img[data-zoom]:hover { transform: none; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+@keyframes slide-focus { 0% { opacity: .15; transform: scale(.94); } 35%, 65% { opacity: 1; transform: none; } 100% { opacity: .15; transform: scale(.94); } }
+@media (min-width: 64rem) {
+  .car-slide { grid-template-columns: minmax(16rem, 1fr) minmax(0, 36rem); }
+  .car-piece { justify-self: end; }
+}
+@media (max-width: 63.99rem) { .car-window { height: min(64vh, 40rem); } }
+
+.car-ui { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(1.5rem, 3vw, 2.5rem) var(--gutter) 0; }
+.car-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.car-tab, .car-arrow {
+  font: inherit; font-size: 0.9375rem; color: #f6f2ea; background: transparent; cursor: pointer;
+  border: 1px solid rgba(246, 242, 234, .35); border-radius: 999px; padding: 0.55rem 1rem;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.car-tab[aria-current="true"] { background: #f6f2ea; color: #1b1a17; border-color: #f6f2ea; }
+.car-tab[aria-current="true"] .num { color: #1b1a17; }
+.car-tab:hover, .car-arrow:hover:not(:disabled) { border-color: #f6f2ea; }
+.car-arrows { display: flex; gap: 0.5rem; }
+.car-arrow { width: 3rem; height: 3rem; padding: 0; font-size: 1.125rem; }
+.car-arrow:disabled { opacity: .35; cursor: default; }
+.car-tab:focus-visible, .car-arrow:focus-visible { outline: 3px solid #f6f2ea; outline-offset: 3px; }
+@media (max-width: 39.99rem) { .car-tab .t { display: none; } }
+.js .project .car-window img[data-zoom]:hover { transform: none; }
 
 /* Looping ads */
 .video { position: relative; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 2px rgba(40, 38, 34, .08), 0 22px 44px -18px rgba(40, 38, 34, .35); background: var(--bg-2); }

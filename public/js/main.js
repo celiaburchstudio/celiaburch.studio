@@ -103,6 +103,40 @@ if (pieces.length && "HTMLDialogElement" in window) {
   box.addEventListener("close", () => { if (opener) opener.focus(); });
 }
 
+// Carousels: arrows, tabs and keys drive a scroll snapped track; the ground follows the active slide.
+document.querySelectorAll("[data-carousel]").forEach((car) => {
+  const track = car.querySelector(".car-track");
+  const slides = [...car.querySelectorAll(".car-slide")];
+  const tabs = [...car.querySelectorAll(".car-tab")];
+  const [prev, next] = car.querySelectorAll(".car-arrow");
+  let at = -1;
+  const go = (i) => {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const sync = () => {
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    if (i === at || !slides[i]) return;
+    at = i;
+    car.style.setProperty("--ground", slides[i].dataset.ground);
+    tabs.forEach((t, k) => t.setAttribute("aria-current", String(k === i)));
+    slides.forEach((s, k) => s.inert = k !== i);
+    prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+  };
+  track.addEventListener("scroll", () => requestAnimationFrame(sync), { passive: true });
+  tabs.forEach((t) => t.addEventListener("click", () => go(Number(t.dataset.go))));
+  car.querySelectorAll(".car-arrow").forEach((b) => b.addEventListener("click", () => go(at + Number(b.dataset.step))));
+  car.addEventListener("keydown", (e) => {
+    if (e.target.closest(".lightbox")) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(at + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(at - 1); }
+  });
+  car.querySelectorAll(".car-window").forEach((w) => w.addEventListener("scroll", () => {
+    w.parentElement.classList.toggle("scrolled", w.scrollTop > 40);
+  }, { passive: true }));
+  sync();
+});
+
 // Looping ads: play only while on screen, never on their own with reduced motion. Always pausable.
 const clips = document.querySelectorAll(".video video");
 if (clips.length) {
