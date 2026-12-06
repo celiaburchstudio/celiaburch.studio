@@ -547,3 +547,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .scroll-cue:hover { background: var(--ink); border-color: var(--ink); color: var(--pop); }
 .band .pill:hover, .cta .pill:hover { background: var(--pop); border-color: var(--pop); color: var(--pop-ink); }
 .card a:hover h3 { color: var(--pop); }
+
+/* Work grid: previews sit in grayscale so they read as one set, then bloom into color on hover or keyboard focus.
+   Touch screens (no hover) keep full color. */
+@media (hover: hover) {
+  .card img { filter: grayscale(1) contrast(1.04); transition: filter .5s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .card a:hover img, .card a:focus-visible img { filter: none; }
+}
