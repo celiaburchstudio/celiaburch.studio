@@ -529,3 +529,5 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .car-piece { min-width: 0; }
 .car-window { max-width: 100%; }
 @media (max-width: 63.99rem) { .car-slide { grid-template-columns: minmax(0, 1fr); } .car-piece { width: auto; } }
+.portrait.photo { padding: 0; overflow: hidden; background: #e9e4d8; }
+.portrait.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
