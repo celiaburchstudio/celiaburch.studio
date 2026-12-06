@@ -169,6 +169,28 @@ PHOTO_FIX = {
     "200-w-adams": {k: [(0, 0.5683, 1, 0.8320)] for k in ("email-1", "email-2", "email-3")},
 }
 
+# Black and white broker cutouts on the colored grounds: brighter and crisper, brand colors untouched.
+PORTRAIT_FIX = {
+    "200-w-adams": {k: [(0, 0.06, 1, 0.5683)] for k in ("email-1", "email-2", "email-3")},
+}
+
+
+def enhance_portrait(im, gamma=0.8, sharpen=(1.4, 80, 2)):
+    """Brighten and crisp black and white cutouts sitting on a colored ground.
+    Only low saturation pixels change (the portrait); brand colors stay exact."""
+    a = np.asarray(im).astype(np.float32) / 255
+    chroma = a.max(2) - a.min(2)
+    mask = np.clip((0.22 - chroma) / 0.12, 0, 1)                 # grey = 1, saturated color = 0
+    mask = np.asarray(Image.fromarray((mask * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32)[..., None] / 255
+    lum = a.mean(2, keepdims=True)
+    lo, hi = np.percentile(lum[mask[..., 0] > .9], (1, 99.5))
+    b = np.clip((a - lo) / max(hi - lo, 1e-3), 0, 1) ** gamma     # levels, then lift midtones
+    b = b * 0.8 + (b * b * (3 - 2 * b)) * 0.2                     # gentle S curve for snap
+    sharp = Image.fromarray((b * 255 + .5).astype(np.uint8)).filter(ImageFilter.UnsharpMask(*sharpen))
+    b = np.asarray(sharp).astype(np.float32) / 255
+    out = a * (1 - mask) + b * mask
+    return Image.fromarray((np.clip(out, 0, 1) * 255 + .5).astype(np.uint8))
+
 
 def enhance_photo(im, target=0.5, sat=1.12):
     a = np.asarray(im).astype(np.float32) / 255
@@ -204,6 +226,10 @@ def export_pieces(name):
             im = fit(im, TALL_EDGE if im.size[1] > 2 * im.size[0] else MAX_EDGE)
         else:
             im = Image.open(os.path.join(SRC, name, fname)).convert("RGB")
+        for fx in PORTRAIT_FIX.get(name, {}).get(key, []):
+            w, h = im.size
+            box = (round(fx[0] * w), round(fx[1] * h), round(fx[2] * w), round(fx[3] * h))
+            im.paste(enhance_portrait(im.crop(box)), box[:2])
         for fx in PHOTO_FIX.get(name, {}).get(key, []):
             w, h = im.size
             box = (round(fx[0] * w), round(fx[1] * h), round(fx[2] * w), round(fx[3] * h))
