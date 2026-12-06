@@ -536,3 +536,14 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .band .portrait.photo { width: 100%; max-width: 18rem; }
 .card.wide .frame { aspect-ratio: 5 / 3; } .card.wide img { object-position: center; }
 .next-cover.wide { aspect-ratio: 5 / 3; }
+
+/* Pop of color: one bright signature tone for accents */
+:root { --pop: #e8452c; }
+::selection { background: var(--pop); color: #fff; }
+.hero-intro .serif, .work-head h2 .serif, .band h2 .serif, .cta .serif, .page-hero h1 .serif, .about-grid .lead .serif { color: var(--pop); }
+.card .num, .disciplines .num { color: var(--pop); }
+.nav a[aria-current="page"], .filters button[aria-pressed="true"] { background: var(--pop); border-color: var(--pop); color: var(--ink); }
+.scroll-cue { background: var(--pop); border-color: var(--pop); color: var(--ink); }
+.scroll-cue:hover { background: var(--ink); border-color: var(--ink); color: var(--pop); }
+.band .pill:hover, .cta .pill:hover { background: var(--pop); border-color: var(--pop); color: var(--ink); }
+.card a:hover h3 { color: var(--pop); }
