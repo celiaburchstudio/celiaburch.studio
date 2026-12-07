@@ -582,3 +582,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 a.ext { white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .dark-run a.ext:hover, .dark-run a.ext:focus-visible { color: var(--accent); }
+.duo { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 48rem) { .duo { grid-template-columns: 1fr 1fr; } }
+.duo .full img { aspect-ratio: 8 / 5; object-fit: cover; }
