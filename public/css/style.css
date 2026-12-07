@@ -585,3 +585,36 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .duo { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
 @media (min-width: 48rem) { .duo { grid-template-columns: 1fr 1fr; } }
 .duo .full img { aspect-ratio: 8 / 5; object-fit: cover; }
+
+/* Framed lead: the whole photo, nothing cropped */
+.staged .lead.framed { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0; background: var(--stage); }
+.staged .lead.framed .full { border-radius: var(--radius); animation: none; clip-path: none; max-width: calc((100svh - 9rem) * 2.6); margin-inline: auto; }
+.staged .lead.framed img { animation: none; transform: none; }
+
+/* Track lines that draw on scroll */
+.tracks { margin-top: clamp(1.5rem, 4vw, 3rem); overflow: hidden; }
+.tracks svg { display: block; width: 100%; height: clamp(4.5rem, 11vw, 10rem); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tracks path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw linear both; animation-timeline: view(); animation-range: entry 10% cover 55%; }
+    .tracks path:nth-child(2) { animation-range: entry 18% cover 60%; }
+    .tracks path:nth-child(3) { animation-range: entry 26% cover 65%; }
+  }
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Follow the line: bays side by side */
+.pan { margin-inline: calc(50% - 50vw); }
+.staged .dark-run { overflow-x: clip; }
+.pan-track { display: flex; gap: clamp(.75rem, 1.5vw, 1.25rem); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; padding: 0 var(--gutter) 1rem; scrollbar-width: thin; }
+.pan-track:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pan-bay { flex: none; scroll-snap-align: start; margin: 0; }
+.pan-bay img { height: clamp(11rem, 36vw, 36rem); width: auto; max-width: none; border-radius: 6px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
+.pan-bay figcaption { margin-top: .75rem; }
+.pan-hint { padding: 0 var(--gutter); font-size: .875rem; color: #bdb3c4; }
+/* With JS on wide screens the bays slide across as the page scrolls */
+.pan.pinned { height: var(--pan-h, 300vh); }
+.pan.pinned .pan-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.pan.pinned .pan-track { overflow: visible; width: max-content; transform: translate3d(var(--pan-x, 0px), 0, 0); will-change: transform; }
+.pan.pinned .pan-bay img { height: min(26rem, 44svh); }
+.pan.pinned .pan-hint { display: none; }

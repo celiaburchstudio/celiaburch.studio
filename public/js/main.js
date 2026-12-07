@@ -170,3 +170,30 @@ if (clips.length) {
 
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
+
+// Follow the line: on wide screens, vertical scroll slides the bays across.
+document.querySelectorAll("[data-pan]").forEach((pan) => {
+  const track = pan.querySelector(".pan-track");
+  const wide = matchMedia("(min-width: 48rem)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let dist = 0;
+  const measure = () => {
+    const on = wide.matches && !still.matches;
+    pan.classList.toggle("pinned", on);
+    if (!on) { pan.style.removeProperty("--pan-h"); track.style.removeProperty("--pan-x"); return; }
+    dist = Math.max(0, track.scrollWidth - innerWidth);
+    pan.style.setProperty("--pan-h", `${innerHeight + dist}px`);
+    update();
+  };
+  const update = () => {
+    if (!pan.classList.contains("pinned")) return;
+    const r = pan.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    track.style.setProperty("--pan-x", `${-p * dist}px`);
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", measure);
+  wide.addEventListener("change", measure);
+  track.querySelectorAll("img").forEach((im) => im.complete || im.addEventListener("load", measure, { once: true }));
+  measure();
+});
