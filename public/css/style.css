@@ -472,10 +472,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .project-hero.compact .facts { border-left: 1px solid var(--line); padding-left: 2rem; }
 }
 .staged .dark-run {
-  --accent: var(--dark-accent, #c9a3e0); --plate: transparent; --line: rgba(243, 238, 230, .16);
+  --accent: var(--dark-accent, #d9c9a3); --plate: transparent; --line: rgba(243, 238, 230, .16);
   background: var(--stage); color: #f3eee6;
 }
-.staged .dark-run .label, .staged .dark-run figcaption, .staged .dark-run .chapter-head p, .staged .dark-run .why { color: #bdb3c4; }
+.staged .dark-run .label, .staged .dark-run figcaption, .staged .dark-run .chapter-head p, .staged .dark-run .why { color: #c4bfb7; }
 .staged .lead .full { background: var(--stage); }
 .staged .statement.compact { padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: 0; }
 .staged .statement.compact .big { font-size: clamp(2rem, 4.4vw, 4rem); }
@@ -491,7 +491,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .staged .chapter > .media:has(> .carousel) { padding-block: 0; }
 .staged .plate img, .staged .video { box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 30px 60px -24px rgba(0,0,0,.7); }
 
-.staged .next a { background: color-mix(in srgb, var(--stage) 70%, #3a2048); margin-top: clamp(3.5rem, 7vw, 6rem); }
+.staged .next a { background: color-mix(in srgb, var(--stage) 55%, #000000); margin-top: clamp(3.5rem, 7vw, 6rem); }
 /* Third piece in a two up plate, same size as the others, centered */
 @media (min-width: 40rem) { .plate.two .span.half { max-width: calc((100% - clamp(1.25rem, 3vw, 2.5rem)) / 2); } }
 
@@ -611,7 +611,7 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .pan-bay { flex: none; scroll-snap-align: start; margin: 0; }
 .pan-bay img { height: clamp(11rem, 36vw, 36rem); width: auto; max-width: none; border-radius: 6px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.7); }
 .pan-bay figcaption { margin-top: .75rem; }
-.pan-hint { padding: 0 var(--gutter); font-size: .875rem; color: #bdb3c4; }
+.pan-hint { padding: 0 var(--gutter); font-size: .875rem; color: #c4bfb7; }
 /* With JS on wide screens the bays slide across as the page scrolls */
 .pan.pinned { height: var(--pan-h, 300vh); }
 .pan.pinned .pan-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
