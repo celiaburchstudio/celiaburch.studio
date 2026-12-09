@@ -653,3 +653,8 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .card .logo-card img.lc-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .logo-card::after { content: ""; position: absolute; inset: 0; background: rgb(24 21 22 / .5); pointer-events: none; }
 .logo-card .lc-mark { z-index: 1; }
+
+/* Framed lead on light pages: whole image, no zoom, fits the screen */
+.project:not(.staged) .lead.framed { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0; }
+.project:not(.staged) .lead.framed .full { border-radius: var(--radius); animation: none; clip-path: none; max-width: calc((100svh - 9rem) * 1.78); margin-inline: auto; }
+.project:not(.staged) .lead.framed img { animation: none; transform: none; }
