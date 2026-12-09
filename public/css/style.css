@@ -770,3 +770,11 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .fbento.dark .fb:nth-child(3) { grid-column: span 1; }
 .fbento.dark .fb:nth-child(4) { grid-column: span 2; }
 @media (max-width: 48rem) { .fbento.dark { grid-template-columns: 1fr; } .fbento.dark .fb { grid-column: auto !important; } }
+
+/* Fulton brand system: tighter */
+.swatches.band .swatch { min-height: clamp(7rem, 13vw, 12rem); padding: clamp(.75rem, 1.4vw, 1.25rem); }
+.fbento.dark .fb { min-height: clamp(8rem, 13vw, 13rem); padding: clamp(1rem, 2.5vw, 2rem); }
+.fbento.dark .fb > img, .fbento.dark .fb-mark { max-width: min(70%, 26rem); }
+.fbento.dark .fb:nth-child(2) > img, .fbento.dark .fb:nth-child(3) > img { max-width: min(62%, 13rem); }
+.kit-wrap { padding: clamp(1.75rem, 4vw, 3.25rem) var(--gutter-wide); }
+.kit { max-width: 46rem; margin-inline: auto; }
