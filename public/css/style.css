@@ -624,3 +624,7 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
   .plate.feature { grid-template-columns: 2fr 1fr; align-items: start; }
   .plate.feature .flyer { grid-row: span 2; }
 }
+/* Full bleed figure inside a chapter */
+.full.bleed { width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; }
+.chapter > .media:has(> .full.bleed:only-child) { padding-block: 0; background: none; border-radius: 0; overflow: visible; }
+.chapter > .media > .full.bleed, .full.bleed img { border-radius: 0; }
