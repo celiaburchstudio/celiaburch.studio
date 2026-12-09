@@ -851,3 +851,14 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 /* Site signs side by side, widths in true proportion (16 ft and 12 ft) */
 .plate.signs { align-items: end; }
 @media (min-width: 720px) { .plate.signs { grid-template-columns: 16fr 12fr; } }
+/* Fulton morph: each shape moves on its own, more visibly */
+@media (prefers-reduced-motion: no-preference) {
+  .morph .shp:nth-of-type(2), .js .morph.is-in .shp:nth-of-type(2), .js .morph.is-in:hover .shp:nth-of-type(2) { animation: m-rock 3.2s ease-in-out infinite alternate !important; }
+  .morph .shp:nth-of-type(3), .js .morph.is-in .shp:nth-of-type(3), .js .morph.is-in:hover .shp:nth-of-type(3) { animation: m-bob 2.6s ease-in-out -.8s infinite alternate !important; }
+  .morph .shp:nth-of-type(4), .js .morph.is-in .shp:nth-of-type(4), .js .morph.is-in:hover .shp:nth-of-type(4) { animation: m-swing 3.6s ease-in-out -1.6s infinite alternate !important; }
+  .morph .shp:nth-of-type(5), .js .morph.is-in .shp:nth-of-type(5), .js .morph.is-in:hover .shp:nth-of-type(5) { animation: m-tilt 3s ease-in-out -2.2s infinite alternate !important; }
+}
+@keyframes m-rock { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes m-bob { from { transform: translateY(4%) scale(.94); } to { transform: translateY(-6%) scale(1.06); } }
+@keyframes m-swing { from { transform: rotate(-18deg) scale(.96); } to { transform: rotate(10deg) scale(1.04); } }
+@keyframes m-tilt { from { transform: rotate(-9deg) scale(1.06); } to { transform: rotate(9deg) scale(.94); } }
