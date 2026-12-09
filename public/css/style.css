@@ -628,3 +628,24 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .full.bleed { width: 100vw; margin-inline: calc(50% - 50vw); border-radius: 0; }
 .chapter > .media:has(> .full.bleed:only-child) { padding-block: 0; background: none; border-radius: 0; overflow: visible; }
 .chapter > .media > .full.bleed, .full.bleed img { border-radius: 0; }
+
+/* Fulton logo card: clean wordmark, shapes animate on hover */
+.card .frame.logo-card { background: #262223; display: grid; place-items: center; }
+.logo-card .lc-mark { position: relative; width: 80%; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card .logo-card img { display: block; width: 100%; height: auto; object-fit: initial; transform: none; }
+.logo-card .s { position: absolute; inset: 0; transform-origin: var(--o); }
+.card a:hover .lc-mark, .card a:focus-visible .lc-mark { transform: scale(1.04); }
+@media (prefers-reduced-motion: no-preference) {
+  .card a:hover .s-teal, .card a:focus-visible .s-teal { animation: lc-roll .9s cubic-bezier(.5,0,.2,1) both; }
+  .card a:hover .s-orange, .card a:focus-visible .s-orange { animation: lc-spin .9s .08s cubic-bezier(.5,0,.2,1) both; }
+  .card a:hover .s-peach, .card a:focus-visible .s-peach { animation: lc-swing .9s .16s cubic-bezier(.5,0,.2,1) both; }
+  .card a:hover .s-mint, .card a:focus-visible .s-mint { animation: lc-turn .9s .24s cubic-bezier(.5,0,.2,1) both; }
+}
+@keyframes lc-roll { 50% { transform: rotate(180deg); } to { transform: rotate(360deg); } }
+@keyframes lc-spin { 40% { transform: translateY(-8%) rotate(0deg); } to { transform: translateY(0) rotate(360deg); } }
+@keyframes lc-swing { 50% { transform: rotate(-180deg); } to { transform: rotate(-360deg); } }
+@keyframes lc-turn { 50% { transform: rotate(90deg) scale(.82); } to { transform: rotate(180deg) scale(1); } }
+
+/* Bleed panel leading a run of work: the run continues on the panel's charcoal */
+.chapter > .media:has(> .full.bleed:first-child:not(:only-child)) { padding-top: 0; background: #262223; color: #ece6dc; }
+.chapter > .media:has(> .full.bleed:first-child:not(:only-child)) figcaption { color: #c4bfb7; }
