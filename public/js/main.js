@@ -197,3 +197,14 @@ document.querySelectorAll("[data-pan]").forEach((pan) => {
   track.querySelectorAll("img").forEach((im) => im.complete || im.addEventListener("load", measure, { once: true }));
   measure();
 });
+
+// Home cards with a clip: play it while hovered or focused, never with reduced motion.
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".card .hover-clip").forEach((v) => {
+    const a = v.closest("a");
+    const on = () => { v.preload = "auto"; v.play().then(() => v.classList.add("ready")).catch(() => {}); };
+    const off = () => { v.classList.remove("ready"); setTimeout(() => { if (!v.classList.contains("ready")) { v.pause(); v.currentTime = 0; } }, 400); };
+    a.addEventListener("mouseenter", on); a.addEventListener("focus", on);
+    a.addEventListener("mouseleave", off); a.addEventListener("blur", off);
+  });
+}
