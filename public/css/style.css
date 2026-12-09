@@ -765,3 +765,8 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .fbento .fb-d figcaption { color: #c4bfb7; }
 .fbento .fb-l figcaption { color: #6b6461; }
 
+.fbento.dark { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #4a4242; }
+.fbento.dark .fb { min-height: clamp(11rem, 20vw, 19rem); }
+.fbento.dark .fb:nth-child(3) { grid-column: span 1; }
+.fbento.dark .fb:nth-child(4) { grid-column: span 2; }
+@media (max-width: 48rem) { .fbento.dark { grid-template-columns: 1fr; } .fbento.dark .fb { grid-column: auto !important; } }
