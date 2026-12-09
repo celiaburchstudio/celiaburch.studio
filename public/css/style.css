@@ -847,3 +847,4 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
   .morph .shp, .js .morph .shp, .js .morph.is-in .shp, .js .morph.is-in:hover .shp { animation: m-drift 6s ease-in-out calc(var(--i) * -1.5s) infinite alternate !important; }
 }
 @keyframes m-drift { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.2%) rotate(2deg); } 100% { transform: translateY(.6%) rotate(-1.5deg); } }
+.full.bleed > figcaption { padding-inline: var(--pad); }
