@@ -832,3 +832,18 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 
 /* single video, centered */
 .plate.solo { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
+
+/* photo credit under a full figure */
+.full:has(> figcaption) { border-radius: 0; overflow: visible; background: none; }
+.full:has(> figcaption) > img { border-radius: var(--radius); }
+.full > figcaption { padding-top: .75rem; font-size: .8125rem; color: var(--ink-2); }
+.staged .full > figcaption { color: #c4bfb7; }
+.full > figcaption a { color: inherit; }
+
+/* Fulton opener: always the colored mark, shapes drift gently on their own */
+.morph .ltr { display: none; }
+.js .morph .shp, .js .morph.is-in .shp, .morph:hover .shp { opacity: 1; transform: none; animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .morph .shp, .js .morph .shp, .js .morph.is-in .shp, .js .morph.is-in:hover .shp { animation: m-drift 6s ease-in-out calc(var(--i) * -1.5s) infinite alternate !important; }
+}
+@keyframes m-drift { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.2%) rotate(2deg); } 100% { transform: translateY(.6%) rotate(-1.5deg); } }
