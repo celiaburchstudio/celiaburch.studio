@@ -658,3 +658,5 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .project:not(.staged) .lead.framed { padding: clamp(1rem, 3vw, 2.5rem) var(--gutter) 0; }
 .project:not(.staged) .lead.framed .full { border-radius: var(--radius); animation: none; clip-path: none; max-width: calc((100svh - 9rem) * 1.78); margin-inline: auto; }
 .project:not(.staged) .lead.framed img { animation: none; transform: none; }
+.construct { display: block; width: 100%; height: auto; }
+.card .logo-card .lc-mark img { filter: none; }
