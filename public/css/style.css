@@ -825,3 +825,7 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .card .meta { flex-wrap: wrap; row-gap: 0.35rem; container-type: inline-size; }
 .card .meta h3 { white-space: nowrap; font-size: min(clamp(1.5rem, 2.4vw, 2.125rem), 7cqi); }
 .card.featured .meta h3 { font-size: min(clamp(1.75rem, 3.6vw, 3rem), 7cqi); }
+
+/* Fulton: two charcoals only. Text bands sit on the stage, every panel on one lifted charcoal */
+.fb-d { background: #262223; }
+.fbento.dark { background: #3a3334; }
