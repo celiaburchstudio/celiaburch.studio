@@ -666,3 +666,58 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .swatches.band { grid-template-columns: repeat(6, 1fr); gap: 0; margin: 0; padding: 0; background: none; border-radius: 0; }
 .swatches.band .swatch { border: 0; border-radius: 0; min-height: clamp(12rem, 28vw, 26rem); justify-content: flex-end; gap: .5rem; }
 @media (max-width: 40rem) { .swatches.band { grid-template-columns: repeat(3, 1fr); } .swatches.band .swatch { min-height: 9rem; } }
+
+/* 180 logo bento */
+.lbento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1vw, .875rem); }
+.lt { position: relative; margin: 0; border-radius: var(--radius-sm); overflow: hidden; display: grid; place-items: center; min-height: clamp(13rem, 24vw, 22rem); background: #1A1E1D; color: #F3F1EB; }
+.lt svg { position: relative; z-index: 1; width: min(64%, 30rem); height: auto; aspect-ratio: 597 / 164; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.lt figcaption { position: absolute; z-index: 1; left: clamp(.875rem, 1.5vw, 1.25rem); bottom: clamp(.75rem, 1.3vw, 1.1rem); font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
+.lt-primary { grid-column: span 2; background: #F3F1EB; color: #1A1E1D; }
+.lt-gold { background: #A69257; color: #1A1E1D; }
+.lt-photo { grid-column: span 2; }
+.lt-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.lt-photo::after { content: ""; position: absolute; inset: 0; background: rgb(20 18 16 / .35); }
+.lt-mono { grid-column: 1 / -1; color: #A69257; min-height: clamp(14rem, 30vw, 28rem); }
+.lt-mono svg { width: min(34%, 22rem); aspect-ratio: 303 / 164; }
+.lt:hover svg { transform: scale(1.05); }
+.lt-photo:hover img { transform: scale(1.06); }
+@media (max-width: 40rem) { .lbento { grid-template-columns: 1fr; } .lt-primary, .lt-photo, .lt-mono { grid-column: auto; } .lt-mono svg { width: 52%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .lbento.reveal { opacity: 1; transform: none; }
+  .js .lbento.reveal .lt { opacity: 0; transform: translateY(40px) scale(.98); transition: opacity .9s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .js .lbento.reveal.is-in .lt { opacity: 1; transform: none; }
+  .js .lbento.reveal.is-in .lt:nth-of-type(2) { transition-delay: .1s; } .js .lbento.reveal.is-in .lt:nth-of-type(3) { transition-delay: .2s; }
+  .js .lbento.reveal.is-in .lt:nth-of-type(4) { transition-delay: .3s; } .js .lbento.reveal.is-in .lt:nth-of-type(5) { transition-delay: .4s; }
+  .js .lbento .lt svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.6,0,.2,1) .35s, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .js .lbento.is-in .lt svg { clip-path: inset(0 0 0 0); }
+}
+.lt svg { fill: currentColor; }
+
+/* Fulton lead: full bleed, whole image */
+.project:not(.staged) .lead.framed { padding: 0; }
+.project:not(.staged) .lead.framed .full { border-radius: 0; max-width: none; }
+
+/* Fulton swatch band: columns open up on hover */
+.swatches.band { display: flex; }
+.swatches.band .swatch { flex: 1 1 0; min-width: 0; transition: flex-grow .6s cubic-bezier(.2,.7,.2,1); }
+.swatches.band .swatch:hover { flex-grow: 1.8; }
+@media (max-width: 40rem) { .swatches.band { flex-wrap: wrap; } .swatches.band .swatch { flex: 1 1 33.3%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .swatches.band .swatch { transform: translateY(30%); opacity: 0; transition: transform 1s cubic-bezier(.2,.7,.2,1), opacity .8s ease, flex-grow .6s cubic-bezier(.2,.7,.2,1); }
+  .js .is-in .swatches.band .swatch { transform: none; opacity: 1; }
+  .js .is-in .swatches.band .swatch:nth-child(2) { transition-delay: .08s; } .js .is-in .swatches.band .swatch:nth-child(3) { transition-delay: .16s; }
+  .js .is-in .swatches.band .swatch:nth-child(4) { transition-delay: .24s; } .js .is-in .swatches.band .swatch:nth-child(5) { transition-delay: .32s; }
+  .js .is-in .swatches.band .swatch:nth-child(6) { transition-delay: .4s; }
+}
+
+/* Fulton kit of shapes */
+.kit-wrap { background: #383131; padding: clamp(2.5rem, 7vw, 6rem) var(--gutter-wide); }
+.full.bleed.kit-wrap { border-radius: 0; }
+.kit { display: block; width: 100%; height: auto; overflow: visible; }
+.kit .k { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .kit-wrap.reveal { opacity: 1; transform: none; }
+  .js .kit-wrap .k { opacity: 0; transform: scale(.4) rotate(-90deg); transition: opacity .6s ease calc(var(--i) * .09s), transform 1.1s cubic-bezier(.3,1.4,.4,1) calc(var(--i) * .09s); }
+  .js .kit-wrap.is-in .k { opacity: 1; transform: none; }
+  .kit .k:hover { transform: rotate(90deg) scale(1.06) !important; transition: transform .7s cubic-bezier(.3,1.4,.4,1) 0s !important; }
+}
