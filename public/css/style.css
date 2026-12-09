@@ -736,3 +736,32 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
   .js .oh-run.is-in figure { opacity: 1; transform: none; }
   .js .oh-run.is-in figure:nth-child(2) { transition-delay: .12s; } .js .oh-run.is-in figure:nth-child(3) { transition-delay: .24s; }
 }
+
+/* Fulton logo suite: checkerboard of tiles, edge to edge */
+.fbento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: 0; }
+.fb { position: relative; margin: 0; display: grid; place-items: center; min-height: clamp(12rem, 22vw, 21rem); padding: clamp(1.5rem, 4vw, 3.5rem); overflow: hidden; }
+.fb-d { background: #383131; color: #c4bfb7; }
+.fb-l { background: #FFFCF8; color: #6b6461; }
+.fb-wide { grid-column: span 2; }
+.fb img { display: block; max-width: min(78%, 22rem); width: 100%; height: auto; transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fb-wide img, .fb-b img { max-width: min(80%, 34rem); }
+.fb-mark { position: relative; width: min(80%, 34rem); transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+.fb-mark img { max-width: none; }
+.fb-mark .s { position: absolute; inset: 0; }
+.fb-mark .ink { filter: brightness(.2); }
+.fb figcaption { position: absolute; left: clamp(1rem, 1.6vw, 1.5rem); bottom: clamp(.8rem, 1.3vw, 1.2rem); font-size: .6875rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.fb:hover > img, .fb:hover .fb-mark { transform: scale(1.05); }
+@media (max-width: 48rem) { .fbento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fb { min-height: 10rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .fbento.reveal { opacity: 1; transform: none; }
+  .js .fbento .fb > img, .js .fbento .fb-mark { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .js .fbento.is-in .fb > img, .js .fbento.is-in .fb-mark { opacity: 1; transform: none; }
+  .js .fbento.is-in .fb:nth-child(2) > * { transition-delay: .08s; } .js .fbento.is-in .fb:nth-child(3) > * { transition-delay: .16s; }
+  .js .fbento.is-in .fb:nth-child(4) > * { transition-delay: .24s; } .js .fbento.is-in .fb:nth-child(5) > * { transition-delay: .32s; }
+  .js .fbento.is-in .fb:nth-child(6) > * { transition-delay: .4s; } .js .fbento.is-in .fb:nth-child(7) > * { transition-delay: .48s; }
+  .js .fbento.is-in .fb:nth-child(8) > * { transition-delay: .56s; }
+  .js .fbento.is-in .fb:hover > img, .js .fbento.is-in .fb:hover .fb-mark { transform: scale(1.05); transition-delay: 0s; }
+}
+.fbento .fb-d figcaption { color: #c4bfb7; }
+.fbento .fb-l figcaption { color: #6b6461; }
+
