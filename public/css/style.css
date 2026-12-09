@@ -848,3 +848,6 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 }
 @keyframes m-drift { 0% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.2%) rotate(2deg); } 100% { transform: translateY(.6%) rotate(-1.5deg); } }
 .full.bleed > figcaption { padding-inline: var(--pad); }
+/* Site signs side by side, widths in true proportion (16 ft and 12 ft) */
+.plate.signs { align-items: end; }
+@media (min-width: 720px) { .plate.signs { grid-template-columns: 16fr 12fr; } }
