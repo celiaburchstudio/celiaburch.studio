@@ -618,3 +618,9 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .pan.pinned .pan-track { overflow: visible; width: max-content; transform: translate3d(var(--pan-x, 0px), 0, 0); will-change: transform; }
 .pan.pinned .pan-bay img { height: min(26rem, 44svh); }
 .pan.pinned .pan-hint { display: none; }
+
+/* Flyer large on the left, two posters stacked on the right */
+@media (min-width: 48rem) {
+  .plate.feature { grid-template-columns: 2fr 1fr; align-items: start; }
+  .plate.feature .flyer { grid-row: span 2; }
+}
