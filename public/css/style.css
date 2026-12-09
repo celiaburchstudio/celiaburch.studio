@@ -721,3 +721,18 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
   .js .kit-wrap.is-in .k { opacity: 1; transform: none; }
   .kit .k:hover { transform: rotate(90deg) scale(1.06) !important; transition: transform .7s cubic-bezier(.3,1.4,.4,1) 0s !important; }
 }
+
+/* Fulton open house pieces */
+.oh-run { background: #383131; padding: clamp(3rem, 8vw, 7rem) var(--gutter-wide); }
+.full.bleed.oh-run { border-radius: 0; }
+.oh-grid { display: grid; grid-template-columns: 1fr 1.65fr 1.35fr; gap: clamp(1rem, 3.5vw, 3.5rem); align-items: end; }
+.oh-grid figure { margin: 0; }
+.oh-grid img { display: block; width: 100%; height: auto; box-shadow: 0 2rem 4rem -1.5rem rgb(0 0 0 / .55); }
+.oh-grid figcaption { color: #c4bfb7; margin-top: .9rem; }
+@media (max-width: 48rem) { .oh-grid { grid-template-columns: 1fr; } .oh-grid figure:first-child { width: 70%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js .oh-run.reveal { opacity: 1; transform: none; }
+  .js .oh-run figure { opacity: 0; transform: translateY(60px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .js .oh-run.is-in figure { opacity: 1; transform: none; }
+  .js .oh-run.is-in figure:nth-child(2) { transition-delay: .12s; } .js .oh-run.is-in figure:nth-child(3) { transition-delay: .24s; }
+}
