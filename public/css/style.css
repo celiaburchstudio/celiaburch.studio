@@ -778,3 +778,36 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .fbento.dark .fb:nth-child(2) > img, .fbento.dark .fb:nth-child(3) > img { max-width: min(62%, 13rem); }
 .kit-wrap { padding: clamp(1.75rem, 4vw, 3.25rem) var(--gutter-wide); }
 .kit { max-width: 46rem; margin-inline: auto; }
+
+/* Fulton: letters become shapes */
+.morph { padding: clamp(3rem, 9vw, 8rem) var(--gutter-wide); background: #262223; border-radius: 0; }
+.morph .mw { position: relative; width: min(100%, 64rem); margin-inline: auto; container-type: inline-size; }
+.morph img { display: block; width: 100%; height: auto; }
+.morph .shp { position: absolute; inset: 0; }
+.morph .ltr { position: absolute; transform: translate(-50%, -50%); font-family: "Poppins", system-ui, sans-serif; font-weight: 600; line-height: .74; color: #FFFCF5; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .morph.reveal { opacity: 1; transform: none; }
+  .js .morph .ltr { opacity: 1; }
+  .js .morph .shp { opacity: 0; transform: scale(.2) rotate(-180deg); }
+  .js .morph.is-in .ltr { animation: m-out .7s cubic-bezier(.6,0,.4,1) calc(.9s + var(--i) * .35s) both; }
+  .js .morph.is-in .shp { animation: m-in 1s cubic-bezier(.3,1.5,.4,1) calc(1.15s + var(--i) * .35s) both; }
+  .morph:hover .ltr { animation: m-blink 2.2s cubic-bezier(.6,0,.4,1) calc(var(--i) * .15s) both !important; }
+  .morph:hover .shp { animation: m-hide 2.2s cubic-bezier(.3,1.5,.4,1) calc(var(--i) * .15s) both !important; }
+}
+@keyframes m-out { to { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(90deg); } }
+@keyframes m-in { from { opacity: 0; transform: scale(.2) rotate(-180deg); } to { opacity: 1; transform: none; } }
+@keyframes m-blink { 0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.4); } 30%, 60% { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes m-hide { 0%, 100% { opacity: 1; transform: none; } 30%, 60% { opacity: 0; transform: scale(.2) rotate(-180deg); } }
+
+/* Fulton in the world: two photos edge to edge */
+.wild { display: grid; grid-template-columns: 1416fr 609fr; gap: 0; border-radius: 0; background: none; }
+.wild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 48rem) { .wild { grid-template-columns: 1fr; } .wild img:last-child { aspect-ratio: 4 / 5; } }
+
+/* Staged lead that runs edge to edge */
+.staged .lead.framed.edge { padding: 0; }
+.staged .lead.framed.edge .full { border-radius: 0; max-width: none; }
+
+/* Emails always fit on screen below the header, whole */
+.car-window img, .staged .car-window img { max-height: max(20rem, calc(100svh - 10rem)); }
+@media (min-width: 64rem) { .staged .car-slide { padding-block: 2.5rem; } }
