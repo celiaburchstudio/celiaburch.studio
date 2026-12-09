@@ -829,3 +829,6 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 /* Fulton: two charcoals only. Text bands sit on the stage, every panel on one lifted charcoal */
 .fb-d { background: #262223; }
 .fbento.dark { background: #3a3334; }
+
+/* single video, centered */
+.plate.solo { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; }
