@@ -811,3 +811,12 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 /* Emails always fit on screen below the header, whole */
 .car-window img, .staged .car-window img { max-height: max(20rem, calc(100svh - 10rem)); }
 @media (min-width: 64rem) { .staged .car-slide { padding-block: 2.5rem; } }
+
+/* staged: statement and chapter heads share one two column grid so body text lines up */
+@media (min-width: 64rem) {
+  .staged .statement.compact { grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: end; }
+  .staged .chapter-head { grid-template-columns: 1fr 1fr; column-gap: 4rem; align-items: end; }
+  .staged .chapter-head p { justify-self: start; }
+  .staged .statement.compact .why, .staged .chapter-head p { max-width: 42ch; }
+}
+.staged .statement.compact + .chapter { border-top: 1px solid rgba(255,255,255,.1); margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: clamp(2.5rem, 5vw, 4rem); }
