@@ -915,3 +915,4 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .staged .bk img { box-shadow: none; }
 /* Keep the guidelines spreads at or under their native size so they stay sharp */
 .rotator { max-width: 64rem; margin-inline: auto; width: 100%; }
+.full.bleed.opener { margin-top: clamp(2rem, 4vw, 3.5rem); }
