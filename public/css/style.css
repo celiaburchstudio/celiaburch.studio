@@ -942,3 +942,7 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .carousel[style*="#a69257"] .car-tab, .carousel[style*="#a69257"] .car-arrow { border-color: rgba(17,17,17,.45) !important; }
 .carousel[style*="#a69257"] .car-tab[aria-current="true"] { background: #111111 !important; border-color: #111111 !important; }
 .carousel[style*="#a69257"] .car-tab[aria-current="true"], .carousel[style*="#a69257"] .car-tab[aria-current="true"] * { color: #ffffff !important; }
+/* Logo in the header corner */
+.brand { display: block; line-height: 0; }
+.brand img { display: block; height: 3rem; width: auto; }
+@media (max-width: 39.99rem) { .brand img { height: 2.5rem; } }
