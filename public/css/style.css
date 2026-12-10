@@ -916,3 +916,29 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 /* Keep the guidelines spreads at or under their native size so they stay sharp */
 .rotator { max-width: 64rem; margin-inline: auto; width: 100%; }
 .full.bleed.opener { margin-top: clamp(2rem, 4vw, 3.5rem); }
+
+/* Clean type pass: one sans face, black on light, white on dark, no colored or italic accents */
+:root { --serif: var(--sans); --ink: #111111; --ink-2: #111111; --bg: #ffffff; --bg-2: #f3f3f3; --pop: #111111; --pop-ink: #ffffff; }
+em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .lb-bar .num, .car-copy .num, .car-tab .num { font-style: normal !important; }
+.statement .big em, .chapter-head h2 em, .headlines em, .label .num, .card .num, .disciplines .num, figcaption .num,
+.next a:hover .big, .contact-list a:hover, .dark-run a.ext:hover, .dark-run a.ext:focus-visible { color: inherit !important; }
+.statement .big, .chapter-head h2 em, .car-copy h3, .headlines li { font-weight: 500; letter-spacing: -0.035em; }
+.staged .dark-run { color: #ffffff; }
+.staged .dark-run .label, .staged .dark-run figcaption, .staged .dark-run .chapter-head p, .staged .dark-run .why, .bk-sw span, .rot-dot { color: #ffffff; }
+.rot-dot.is-on { border-color: #ffffff; }
+.progress { background: currentColor; color: #111111; }
+.muted { color: var(--ink); }
+.band-copy, .band-copy .label, .band-copy .muted, .band-copy h2, .band-copy .pill { color: #ffffff; }
+.band-copy .pill { border-color: #ffffff; }
+.next .big, .lb-btn, .car-tab, .car-tab .num, .car-tab .t, .car-arrow, .pan-hint, .staged figcaption, .staged figcaption .num { color: #ffffff !important; }
+.car-copy, .car-copy .label, .car-copy .num, .car-copy h3, .car-copy p { color: #111111; }
+.car-tab[aria-current="true"] { background: #ffffff !important; border-color: #ffffff !important; }
+.car-tab[aria-current="true"], .car-tab[aria-current="true"] .num, .car-tab[aria-current="true"] .t { color: #111111 !important; }
+.car-tab, .car-arrow { border-color: rgba(255,255,255,.45); }
+/* Carousels: white text on dark grounds, black on the light gold one */
+.carousel .car-copy, .carousel .car-copy * { color: #ffffff !important; }
+.carousel[style*="#a69257"] .car-copy, .carousel[style*="#a69257"] .car-copy *,
+.carousel[style*="#a69257"] .car-tab, .carousel[style*="#a69257"] .car-tab *, .carousel[style*="#a69257"] .car-arrow { color: #111111 !important; }
+.carousel[style*="#a69257"] .car-tab, .carousel[style*="#a69257"] .car-arrow { border-color: rgba(17,17,17,.45) !important; }
+.carousel[style*="#a69257"] .car-tab[aria-current="true"] { background: #111111 !important; border-color: #111111 !important; }
+.carousel[style*="#a69257"] .car-tab[aria-current="true"], .carousel[style*="#a69257"] .car-tab[aria-current="true"] * { color: #ffffff !important; }
