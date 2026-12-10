@@ -877,3 +877,13 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .lead .plate.lead-clip { max-width: 46rem; background: transparent; padding: 0; }
 .lead .plate.lead-clip figcaption { color: #c4bfb7; }
 .plate.cols-2 { align-items: start; }
+/* Rotating set of spreads */
+.rotator { margin: 0; }
+.rot-stage { display: grid; border-radius: var(--radius); overflow: hidden; }
+.rot-slide { grid-area: 1 / 1; opacity: 0; transition: opacity .8s ease; }
+.rot-slide.is-on { opacity: 1; }
+.rot-slide img { display: block; width: 100%; height: auto; }
+.rot-ui { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1rem; }
+.rot-dot { font: inherit; font-size: .8125rem; color: #c4bfb7; background: none; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: .35rem .8rem; cursor: pointer; }
+.rot-dot.is-on { color: #fff; border-color: var(--accent, #e8714f); background: rgba(255,255,255,.08); }
+.rot-dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

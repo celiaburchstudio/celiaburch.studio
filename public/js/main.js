@@ -208,3 +208,20 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     a.addEventListener("mouseleave", off); a.addEventListener("blur", off);
   });
 }
+
+// Rotating spreads: advance every few seconds, pause on hover or focus, never auto with reduced motion.
+document.querySelectorAll("[data-rotator]").forEach((r) => {
+  const slides = r.querySelectorAll(".rot-slide"), dots = r.querySelectorAll(".rot-dot");
+  let at = 0, timer = null, held = false;
+  const go = (i) => { at = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => { s.classList.toggle("is-on", j === at); s.setAttribute("aria-hidden", String(j !== at)); });
+    dots.forEach((d, j) => { d.classList.toggle("is-on", j === at); d.setAttribute("aria-pressed", String(j === at)); }); };
+  dots.forEach((d) => d.addEventListener("click", () => { go(Number(d.dataset.go)); }));
+  go(0);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const start = () => { if (!timer && !held) timer = setInterval(() => go(at + 1), 3500); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  r.addEventListener("mouseenter", () => { held = true; stop(); }); r.addEventListener("mouseleave", () => { held = false; start(); });
+  r.addEventListener("focusin", () => { held = true; stop(); }); r.addEventListener("focusout", () => { held = false; start(); });
+  start();
+});
