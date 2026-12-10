@@ -918,9 +918,9 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .full.bleed.opener { margin-top: clamp(2rem, 4vw, 3.5rem); }
 
 /* Clean type pass: one sans face, black on light, white on dark, no colored or italic accents */
-:root { --serif: var(--sans); --ink: #111111; --ink-2: #111111; --bg: #ffffff; --bg-2: #f3f3f3; --pop: #111111; --pop-ink: #ffffff; }
+:root { --serif: var(--sans); --ink: #111111; --ink-2: #111111; --bg: #ffffff; --bg-2: #f3f3f3; }
 em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .lb-bar .num, .car-copy .num, .car-tab .num { font-style: normal !important; }
-.statement .big em, .chapter-head h2 em, .headlines em, .label .num, .card .num, .disciplines .num, figcaption .num,
+.statement .big em, .chapter-head h2 em, .headlines em, .label .num, figcaption .num,
 .next a:hover .big, .contact-list a:hover, .dark-run a.ext:hover, .dark-run a.ext:focus-visible { color: inherit !important; }
 .statement .big, .chapter-head h2 em, .car-copy h3, .headlines li { font-weight: 500; letter-spacing: -0.035em; }
 .staged .dark-run { color: #ffffff; }
