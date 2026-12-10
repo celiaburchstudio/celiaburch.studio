@@ -913,3 +913,5 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .bk-tile.dark { background: #0F1432; }
 .bk-tile img { width: 100%; height: auto; max-height: 100%; object-fit: contain; }
 .staged .bk img { box-shadow: none; }
+/* Keep the guidelines spreads at or under their native size so they stay sharp */
+.rotator { max-width: 64rem; margin-inline: auto; width: 100%; }
