@@ -969,3 +969,5 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 @keyframes plx-in { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } }
 @keyframes plx-float { from { translate: 0 1.75rem; } to { translate: 0 -1.75rem; } }
 @keyframes plx-lift { from { translate: 0 2.5rem; } to { translate: 0 0; } }
+.plate.cols-4 { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (min-width: 64rem) { .plate.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
