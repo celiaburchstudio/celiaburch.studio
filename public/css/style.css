@@ -873,3 +873,7 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 @media (max-width: 700px) { .embed-frame { aspect-ratio: 3 / 4; } }
 .embed figcaption { padding-top: .75rem; font-size: .8125rem; color: #c4bfb7; }
 .embed figcaption a { color: inherit; }
+/* Animated ad as a page lead */
+.lead .plate.lead-clip { max-width: 46rem; background: transparent; padding: 0; }
+.lead .plate.lead-clip figcaption { color: #c4bfb7; }
+.plate.cols-2 { align-items: start; }
