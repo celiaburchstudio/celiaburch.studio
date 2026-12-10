@@ -946,3 +946,4 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .brand { display: block; line-height: 0; }
 .brand img { display: block; height: 3rem; width: auto; }
 @media (max-width: 39.99rem) { .brand img { height: 2.5rem; } }
+.brand img { position: relative; top: .3rem; }
