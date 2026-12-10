@@ -947,3 +947,25 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .brand img { display: block; height: 3rem; width: auto; }
 @media (max-width: 39.99rem) { .brand img { height: 2.5rem; } }
 .brand img { position: relative; top: .3rem; }
+
+/* Parallax: scroll driven, no script. Off for reduced motion and in browsers without scroll timelines */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* 1. Lead images drift inside their frame */
+    /* clip, not hidden: hidden makes a scroll container and freezes view() timelines */
+    .project .lead, .project .lead .full, .full.reveal { overflow: clip; }
+    .project .lead .full > img { scale: 1.06; }
+    .project .lead img { animation: lead-settle linear both, plx-in linear both; animation-timeline: view(), view(); animation-range: cover 0% cover 100%, cover 0% cover 100%; }
+    .staged .lead.framed img, .project:not(.staged) .lead.framed img { animation: plx-in linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* 2. Full bleed photos drift inside their frame */
+    .full.bleed:not(.kit-wrap):not(.oh-run) { overflow: clip; }
+    .full.bleed:not(.kit-wrap):not(.oh-run) > img { scale: 1.06; animation: plx-in linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* Framed full width pieces float slightly against the page, nothing cropped */
+    .chapter > .media > .full:not(.bleed) { animation: plx-float linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+    /* 3. Home cards lift as they arrive */
+    .grid .card, .work-grid .card, .cards .card { animation: plx-lift linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes plx-in { from { translate: 0 -2.5%; } to { translate: 0 2.5%; } }
+@keyframes plx-float { from { translate: 0 1.75rem; } to { translate: 0 -1.75rem; } }
+@keyframes plx-lift { from { translate: 0 2.5rem; } to { translate: 0 0; } }
