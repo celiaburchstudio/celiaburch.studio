@@ -988,11 +988,19 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .squig-under path { stroke-width: 3.5; }
 .scroll-cue .hand-arrow { width: 2.3rem; height: 2.3rem; overflow: visible; }
 .hand-arrow path { stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Scroll arrow loop: draws in, drops out through the bottom of the circle, draws again */
+.scroll-cue { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) {
-  .hand-arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .hand-arrow .ha-shaft { animation: draw .7s cubic-bezier(.5,0,.2,1) .5s forwards; }
-  .hand-arrow .ha-head { animation: draw .45s cubic-bezier(.5,0,.2,1) 1.15s forwards; }
-  .hand-arrow { animation: ha-bob 1.8s 1.6s infinite; }
-  .scroll-cue:hover .hand-arrow { animation-play-state: paused; }
+  .hand-arrow path { stroke-dasharray: 1 2; stroke-dashoffset: 1.12; }
+  .hand-arrow .ha-shaft { animation: ha-shaft 3s infinite; }
+  .hand-arrow .ha-head { animation: ha-head 3s infinite; }
+  .hand-arrow { animation: ha-drop 3s infinite; }
+  .scroll-cue:hover .hand-arrow, .scroll-cue:hover .hand-arrow path { animation-duration: 1.8s; }
 }
-@keyframes ha-bob { 0% { translate: 0 0; animation-timing-function: cubic-bezier(.7,0,.9,.5); } 18% { translate: 0 .55rem; animation-timing-function: cubic-bezier(.2,.6,.3,1); } 42%, 100% { translate: 0 0; } }
+@keyframes ha-shaft { 0%, 6% { stroke-dashoffset: 1.12; animation-timing-function: cubic-bezier(.6,0,.3,1); } 26%, 100% { stroke-dashoffset: 0; } }
+@keyframes ha-head { 0%, 24% { stroke-dashoffset: 1.12; animation-timing-function: cubic-bezier(.3,0,.2,1); } 36%, 100% { stroke-dashoffset: 0; } }
+@keyframes ha-drop {
+  0%, 58% { translate: 0 0; opacity: 1; }
+  64% { translate: 0 -12%; opacity: 1; animation-timing-function: cubic-bezier(.7,0,1,.6); }
+  80%, 100% { translate: 0 140%; opacity: 0; }
+}
