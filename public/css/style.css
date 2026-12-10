@@ -986,13 +986,13 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 }
 /* Subtler: thinner underline, hand drawn scroll arrow */
 .squig-under path { stroke-width: 3.5; }
-.scroll-cue .hand-arrow { width: 3.2rem; height: 3.2rem; overflow: visible; }
+.scroll-cue .hand-arrow { width: 2.3rem; height: 2.3rem; overflow: visible; }
 .hand-arrow path { stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: no-preference) {
   .hand-arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; }
   .hand-arrow .ha-shaft { animation: draw .7s cubic-bezier(.5,0,.2,1) .5s forwards; }
   .hand-arrow .ha-head { animation: draw .45s cubic-bezier(.5,0,.2,1) 1.15s forwards; }
-  .hand-arrow { animation: ha-bob 2.4s ease-in-out 1.8s infinite; }
+  .hand-arrow { animation: ha-bob 1.8s 1.6s infinite; }
   .scroll-cue:hover .hand-arrow { animation-play-state: paused; }
 }
-@keyframes ha-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 .3rem; } }
+@keyframes ha-bob { 0% { translate: 0 0; animation-timing-function: cubic-bezier(.7,0,.9,.5); } 18% { translate: 0 .55rem; animation-timing-function: cubic-bezier(.2,.6,.3,1); } 42%, 100% { translate: 0 0; } }
