@@ -1045,3 +1045,6 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .offclock .dog img { transform: none; }
 .offclock .dog figcaption { font-size: .95rem; color: #111; transform: none; opacity: .7; }
 .offclock .now .hand { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #111; transform: none; }
+.offclock .now .now-gap { margin-top: 1.75rem; }
+.offclock .now .now-book { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+.offclock .now > .now-kind { margin-top: .5rem; }
