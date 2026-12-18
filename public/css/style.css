@@ -1019,3 +1019,18 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 @media (max-width: 40rem) { .brand img { height: 2.9rem; } }
 .scroll-cue .hand-arrow { width: 1.9rem; height: 1.9rem; }
 .hand-arrow path { stroke-width: 2.4; }
+/* Handwritten touches */
+@font-face { font-family: "Caveat"; src: url("/fonts/caveat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+.hand, .note { font-family: "Caveat", "Comic Sans MS", cursive; font-weight: 500; letter-spacing: 0; }
+.grid .card { position: relative; }
+.card .note { position: absolute; z-index: 2; top: -2.1rem; right: 0.25rem; margin: 0; display: flex; align-items: flex-end; gap: 0.2rem; font-size: 1.6rem; line-height: 1; color: var(--pop); transform: rotate(-5deg); pointer-events: none; }
+.card .note-arrow { width: 2.2rem; height: 1.65rem; order: 2; transform: translateY(.9rem) scaleX(-1); }
+.offclock { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; gap: clamp(1.25rem, 3vw, 2rem); align-items: center; margin-top: 1rem; }
+.offclock .dog { margin: 0; }
+.offclock .dog img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); transform: rotate(-2deg); box-shadow: 0 18px 40px -22px rgba(0,0,0,.45); }
+.offclock .dog figcaption { margin-top: 0.6rem; font-size: 1.45rem; line-height: 1.1; color: var(--pop); transform: rotate(-2deg); }
+.offclock .now .hand { font-size: 1.6rem; color: var(--pop); margin: 0; transform: rotate(-3deg); transform-origin: left; }
+.offclock .now-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; margin: 0.2rem 0 0.35rem; }
+.offclock .now-by { margin: 0; color: #111; opacity: .7; }
+@media (max-width: 30rem) { .offclock { grid-template-columns: 1fr; } .offclock .dog { max-width: 15rem; } }
+@media (prefers-reduced-motion: no-preference) { .card a:hover ~ .note { transform: rotate(-8deg) translateY(-2px); transition: transform .3s; } }
