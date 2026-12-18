@@ -1020,8 +1020,6 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .scroll-cue .hand-arrow { width: 1.9rem; height: 1.9rem; }
 .hand-arrow path { stroke-width: 2.4; }
 /* Handwritten touches */
-@font-face { font-family: "Mansalva"; src: url("/fonts/mansalva-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-.hand, .note { font-family: "Mansalva", "Comic Sans MS", cursive; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; }
 .grid .card { position: relative; }
 .card .note { position: absolute; z-index: 2; top: -2.1rem; right: 0.25rem; margin: 0; display: flex; align-items: flex-end; gap: 0.2rem; font-size: 1.15rem; line-height: 1; color: var(--pop); transform: rotate(-5deg); pointer-events: none; }
 .card .note-arrow { width: 2.2rem; height: 1.65rem; order: 2; transform: translateY(.9rem) scaleX(-1); }
@@ -1038,3 +1036,12 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .offclock .album img { width: clamp(5.5rem, 12vw, 7.5rem); height: auto; border-radius: 4px; box-shadow: 0 14px 30px -18px rgba(0,0,0,.5); flex: none; }
 .offclock .now-kind { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .offclock .album .now-title { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+
+/* Notes and captions: plain black text, no handwriting */
+.hand, .note { font-family: var(--sans); text-transform: none; letter-spacing: 0; font-weight: 400; }
+.card .note { font-size: .95rem; color: #111; transform: none; top: -1.7rem; }
+.card .note-arrow { width: 1.6rem; height: 1.2rem; transform: translateY(.55rem) scaleX(-1); }
+@media (prefers-reduced-motion: no-preference) { .card a:hover ~ .note { transform: translateY(-2px); } }
+.offclock .dog img { transform: none; }
+.offclock .dog figcaption { font-size: .95rem; color: #111; transform: none; opacity: .7; }
+.offclock .now .hand { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #111; transform: none; }
