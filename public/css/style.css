@@ -1004,3 +1004,4 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
   64% { translate: 0 -12%; opacity: 1; animation-timing-function: cubic-bezier(.7,0,1,.6); }
   80%, 100% { translate: 0 140%; opacity: 0; }
 }
+.plate.solo.phone { max-width: 20rem; }
