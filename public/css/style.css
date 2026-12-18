@@ -1005,3 +1005,8 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
   80%, 100% { translate: 0 140%; opacity: 0; }
 }
 .plate.solo.phone { max-width: 20rem; }
+/* Light staged pages (white stage): dark type */
+.plate.solo.art-big { max-width: 52rem; }
+.staged.light .dark-run, .staged.light .dark-run .label, .staged.light .dark-run figcaption, .staged.light .dark-run .chapter-head p, .staged.light .dark-run .why,
+.staged.light .next .big, .staged.light .next .label, .staged.light figcaption, .staged.light figcaption .num { color: #111111 !important; }
+.staged.light .next a { background: #f3f3f3; }
