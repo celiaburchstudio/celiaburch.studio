@@ -1010,3 +1010,7 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .staged.light .dark-run, .staged.light .dark-run .label, .staged.light .dark-run figcaption, .staged.light .dark-run .chapter-head p, .staged.light .dark-run .why,
 .staged.light .next .big, .staged.light .next .label, .staged.light figcaption, .staged.light figcaption .num { color: #111111 !important; }
 .staged.light .next a { background: #f3f3f3; }
+/* Home cards: tag line under the title, readable size */
+.card .meta { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+.card .tags { text-align: left; font-size: 1rem; color: #111; opacity: .7; }
+.duo.bleed { gap: 0; } .duo.bleed .full, .duo.bleed img { border-radius: 0; } .lead > .full.bleed:only-child { margin-top: 0; }
