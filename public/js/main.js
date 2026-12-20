@@ -232,3 +232,18 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   if (!mark || !("IntersectionObserver" in window)) { document.body.classList.add("past-hero"); return; }
   new IntersectionObserver(([e]) => document.body.classList.toggle("past-hero", !e.isIntersecting)).observe(mark);
 })();
+
+/* Hamburger menu with every project */
+(() => {
+  const btn = document.querySelector(".menu-btn"), menu = document.getElementById("menu");
+  if (!btn || !menu) return;
+  const root = document.documentElement;
+  const set = (open) => {
+    menu.hidden = !open; root.classList.toggle("menu-open", open); document.body.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", String(open)); btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) menu.querySelector("a")?.focus({ preventScroll: true }); else btn.focus({ preventScroll: true });
+  };
+  btn.addEventListener("click", () => set(menu.hidden));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) set(false); });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) { menu.hidden = true; root.classList.remove("menu-open"); document.body.classList.remove("menu-open"); } });
+})();
