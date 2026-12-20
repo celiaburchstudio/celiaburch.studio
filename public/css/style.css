@@ -1265,3 +1265,15 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .hero-stans .intro { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .hero-stans .intro { max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; letter-spacing: -0.005em; }
 .hero-stans .hero-mark { width: min(100%, 33rem); }
+
+/* 145 South Wells: a drawn track line in the project's teal and blues */
+.track { padding: clamp(1rem, 3vw, 2.5rem) 0; overflow: hidden; }
+.track svg { display: block; width: 100%; height: clamp(4rem, 10vw, 9rem); fill: none; }
+.track path { stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .track.reveal { opacity: 1; transform: none; }
+  .js .track path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1) var(--d, 0s); }
+  .js .track.is-in path { stroke-dashoffset: 0; }
+}
+.project[style*="#1c2a66"] .statement .big { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; }
+.project[style*="#1c2a66"] .statement .big em { color: #5fd3c6 !important; }
