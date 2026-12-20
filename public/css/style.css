@@ -1128,3 +1128,29 @@ html.menu-open { overflow: hidden; }
 }
 @keyframes menu-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes menu-item { from { opacity: 0; transform: translateY(1.2rem); } }
+
+/* Menu, editorial: a quiet index with thin rules and small meta */
+.menu { padding-top: 5.5rem; }
+.menu-inner { gap: clamp(2rem, 5vw, 5rem); }
+@media (min-width: 56rem) { .menu-inner { grid-template-columns: 1fr minmax(14rem, 20rem); } }
+.menu .label { font-size: .7rem; letter-spacing: .16em; margin-bottom: 1.25rem; }
+.menu-work { border-top: 1px solid var(--ink); }
+.menu-work li { border-bottom: 1px solid var(--line); }
+.menu-work a { display: grid; grid-template-columns: 2.5rem 1fr auto 3.5rem; align-items: baseline; gap: 1rem; padding-block: .95rem; font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 400; letter-spacing: -0.015em; transform: none !important; transition: color .2s; }
+.menu-work a::after { content: none; }
+.menu-work:hover a:not(:hover) { color: var(--ink); }
+.menu-work .num, .menu-work .mk, .menu-work .my { font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 400; color: var(--ink-2, #6b6b6b); }
+.menu-work .num { color: var(--ink-2, #6b6b6b); }
+.menu-work .my { text-align: right; }
+.menu-work a:hover .mt, .menu-work a:focus-visible .mt, .menu-work a[aria-current="page"] .mt { color: var(--pop); }
+.menu-work a:hover, .menu-work a[aria-current="page"] { color: var(--ink); }
+@media (max-width: 40rem) { .menu-work a { grid-template-columns: 2rem 1fr 3rem; } .menu-work .mk { display: none; } }
+.menu-more { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; gap: .5rem 2.5rem; }
+.menu-more a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.menu-more a:hover { color: var(--pop); }
+.menu-peek { border-radius: 0; transform: none !important; top: 6.5rem; transition: opacity .35s; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu:not([hidden]) { animation: menu-fade .35s ease both; }
+  .menu:not([hidden]) .menu-work li, .menu:not([hidden]) .menu-more, .menu:not([hidden]) .label { animation: none; }
+}
+@keyframes menu-fade { from { opacity: 0; } }
