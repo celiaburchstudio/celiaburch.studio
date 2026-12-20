@@ -1268,3 +1268,10 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 
 .project[style*="#1c2a66"] .statement .big { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; }
 .project[style*="#1c2a66"] .statement .big em { color: #5fd3c6 !important; }
+
+/* Home cover: pops of red */
+.hero-stans .intro { margin-bottom: 2rem; }
+.hero-stans .scroll-cue { display: grid; margin: 0 auto clamp(3rem, 6vw, 4.5rem); width: 4rem; height: 4rem; }
+.hero-stans .scroll-cue .hand-arrow { width: 1.4rem; height: 1.4rem; }
+.ticker { background: var(--pop); border-color: var(--pop); }
+.ticker span { color: #111; border-right-color: rgba(17,17,17,.25); font-weight: 600; }
