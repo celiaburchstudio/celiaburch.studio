@@ -247,3 +247,20 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) set(false); });
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) { menu.hidden = true; root.classList.remove("menu-open"); document.body.classList.remove("menu-open"); } });
 })();
+
+/* Menu: stagger order and hover preview */
+(() => {
+  const menu = document.getElementById("menu"); if (!menu) return;
+  menu.querySelectorAll(".menu-work li").forEach((li, i) => li.style.setProperty("--i", i + 1));
+  const more = menu.querySelector(".menu-more"); if (more) more.style.setProperty("--i", 14);
+  const peek = menu.querySelector(".menu-peek"), img = peek && peek.querySelector("img");
+  if (!img) return;
+  const show = (a) => { if (img.getAttribute("src") !== a.dataset.cover) img.src = a.dataset.cover; peek.classList.add("is-on"); };
+  menu.querySelectorAll("[data-cover]").forEach((a) => {
+    a.addEventListener("mouseenter", () => show(a)); a.addEventListener("focus", () => show(a));
+  });
+  const btn = document.querySelector(".menu-btn"); let warmed = false;
+  if (btn) btn.addEventListener("click", () => { if (warmed) return; warmed = true;
+    menu.querySelectorAll("[data-cover]").forEach((a) => { new Image().src = a.dataset.cover; }); });
+  menu.querySelector(".menu-work").addEventListener("mouseleave", () => peek.classList.remove("is-on"));
+})();

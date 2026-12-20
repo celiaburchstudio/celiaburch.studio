@@ -1108,3 +1108,23 @@ html.menu-open { overflow: hidden; }
 
 /* Home hero: smaller logo */
 .hero-logo .hero-mark img { width: min(100%, 30rem); }
+
+/* Menu, livelier: one big list, a preview that follows your hover, staggered entrance */
+.menu-inner { display: grid; gap: 3rem; }
+@media (min-width: 56rem) { .menu-inner { grid-template-columns: 1fr minmax(16rem, 24rem); align-items: start; } }
+.menu-work { columns: auto; }
+.menu-work a { position: relative; font-size: clamp(1.6rem, 3.4vw, 3rem); padding-block: .55rem; transition: color .25s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.menu-work a::after { content: "\2192"; margin-left: auto; font-size: .6em; color: var(--pop); opacity: 0; transform: translateX(-.6rem); transition: opacity .25s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.menu-work a:hover, .menu-work a:focus-visible { transform: translateX(.6rem); color: var(--pop); }
+.menu-work a:hover::after, .menu-work a:focus-visible::after { opacity: 1; transform: none; }
+.menu-work:hover a:not(:hover) { color: color-mix(in srgb, var(--ink) 35%, transparent); }
+.menu-peek { display: none; margin: 0; position: sticky; top: 7rem; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); opacity: 0; transform: scale(.96) rotate(-1.5deg); transition: opacity .3s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.menu-peek img { width: 100%; height: 100%; object-fit: cover; }
+.menu-peek.is-on { opacity: 1; transform: none; }
+@media (min-width: 56rem) and (hover: hover) { .menu-peek { display: block; } }
+@media (prefers-reduced-motion: no-preference) {
+  .menu:not([hidden]) { animation: menu-drop .55s cubic-bezier(.7,0,.2,1) both; }
+  .menu:not([hidden]) .menu-work li, .menu:not([hidden]) .menu-more, .menu:not([hidden]) .label { animation: menu-item .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(.18s + var(--i, 0) * .035s); }
+}
+@keyframes menu-drop { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes menu-item { from { opacity: 0; transform: translateY(1.2rem); } }
