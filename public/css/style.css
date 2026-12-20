@@ -1063,3 +1063,19 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .hero-meta { text-align: right; }
 .home .site-header .brand { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .home.past-hero .site-header .brand { opacity: 1; visibility: visible; }
+
+/* About: more air between blocks */
+.page-hero { padding-bottom: clamp(3rem, 7vw, 6rem); }
+.about-grid { gap: clamp(2.5rem, 7vw, 7rem); }
+.about-grid .prose { gap: 0; max-width: 36rem; }
+.about-grid .prose > p { margin: 0 0 1.4em; line-height: 1.65; }
+.about-grid .prose > .lead { margin-bottom: 1.6em; line-height: 1.35; }
+.about-grid .about-sec { margin: clamp(4rem, 8vw, 6.5rem) 0 clamp(1.5rem, 3vw, 2.25rem); padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.about-grid .offclock { margin-top: 0; }
+.about-grid .prose > .about-cta { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
+.offclock .now .hand { margin-bottom: .6rem; }
+.offclock .now-gap { margin-top: 2rem; }
+
+/* Home: a little more room between the hero, the filters and the grid */
+.work-head { margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+.grid { row-gap: clamp(3.5rem, 6vw, 5.5rem); }
