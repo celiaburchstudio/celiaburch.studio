@@ -659,7 +659,6 @@ a.ext:hover, a.ext:focus-visible { color: var(--pop); }
 .project:not(.staged) .lead.framed .full { border-radius: var(--radius); animation: none; clip-path: none; max-width: calc((100svh - 9rem) * 1.78); margin-inline: auto; }
 .project:not(.staged) .lead.framed img { animation: none; transform: none; }
 .construct { display: block; width: 100%; height: auto; }
-.card .logo-card .lc-mark img { filter: none; }
 
 /* Runs of full bleed images: stacked edge to edge */
 .chapter > .media:has(> .full.bleed + .full.bleed) { padding-block: 0; background: none; gap: 0; }
@@ -1049,3 +1048,7 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .offclock .now .now-book { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
 .offclock .now > .now-kind { margin-top: .5rem; }
 .offclock .album.book img { width: clamp(4.5rem, 9.5vw, 6rem); border-radius: 2px; }
+@media (hover: hover) {
+  .card .logo-card img.s { filter: brightness(0) invert(1); }
+  .card a:hover .logo-card img.s, .card a:focus-visible .logo-card img.s { filter: none; }
+}
