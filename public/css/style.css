@@ -1264,3 +1264,4 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 @media (max-width: 30rem) { .fan-card { width: 4.6rem; } }
 .hero-stans .intro { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .hero-stans .intro { max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; letter-spacing: -0.005em; }
+.hero-stans .hero-mark { width: min(100%, 33rem); }
