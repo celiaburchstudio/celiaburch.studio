@@ -1048,3 +1048,4 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
 .offclock .now .now-gap { margin-top: 1.75rem; }
 .offclock .now .now-book { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
 .offclock .now > .now-kind { margin-top: .5rem; }
+.offclock .album.book img { width: clamp(4.5rem, 9.5vw, 6rem); border-radius: 2px; }
