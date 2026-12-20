@@ -1275,3 +1275,13 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .hero-stans .scroll-cue .hand-arrow { width: 1.4rem; height: 1.4rem; }
 .ticker { background: var(--pop); border-color: var(--pop); }
 .ticker span { color: #111; border-right-color: rgba(17,17,17,.25); font-weight: 600; }
+
+/* Home cover: big red circles, one bleeding off the right, a small one on the left */
+.hero-stans { position: relative; isolation: isolate; }
+.hero-stans::before, .hero-stans::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: var(--pop); pointer-events: none; }
+.hero-stans::before { width: clamp(13rem, 30vw, 28rem); aspect-ratio: 1; right: clamp(-9rem, -9vw, -4rem); top: clamp(-2rem, -2vw, -1rem); }
+.hero-stans::after { width: clamp(4rem, 8vw, 7.5rem); aspect-ratio: 1; left: clamp(-2rem, -2vw, -1rem); top: clamp(14rem, 26vw, 22rem); }
+@media (max-width: 40rem) { .hero-stans::before { right: -7rem; top: -3rem; width: 11rem; } .hero-stans::after { top: 13rem; width: 3rem; } }
+.hero-stans::before { top: clamp(3rem, 5vw, 4.5rem); }
+@media (max-width: 40rem) { .hero-stans::before { width: 9rem; right: -4.5rem; top: 22rem; } .hero-stans::after { display: none; } }
+@media (max-width: 40rem) { .hero-stans::before, .hero-stans::after { display: none; } }
