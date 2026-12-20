@@ -1235,9 +1235,9 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .hero-stans .hero-mark img { width: 100%; }
 .fan { position: relative; display: flex; justify-content: center; margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; padding-block: 1rem 2rem; z-index: 2; }
 .fan-card { display: block; width: clamp(7.5rem, 17vw, 14rem); aspect-ratio: 1; margin-inline: clamp(-1.6rem, -2vw, -.8rem); overflow: hidden; background: var(--bg-2); outline: 6px solid var(--bg);
-  transform: rotate(calc((var(--n) - 1.5) * 7deg)) translateY(calc((var(--n) - 1.5) * (var(--n) - 1.5) * .9rem)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  transform: rotate(calc((var(--n) - 2) * 7deg)) translateY(calc((var(--n) - 2) * (var(--n) - 2) * .9rem)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
 .fan-card img { width: 100%; height: 100%; object-fit: cover; }
-.fan:hover .fan-card { transform: rotate(calc((var(--n) - 1.5) * 10deg)) translate(calc((var(--n) - 1.5) * 1.4rem), calc((var(--n) - 1.5) * (var(--n) - 1.5) * 1.1rem)); }
+.fan:hover .fan-card { transform: rotate(calc((var(--n) - 2) * 10deg)) translate(calc((var(--n) - 2) * 1.4rem), calc((var(--n) - 2) * (var(--n) - 2) * 1.1rem)); }
 .fan-card:hover, .fan-card:focus-visible { transform: rotate(0) translateY(-1rem) scale(1.06) !important; z-index: 3; }
 @media (prefers-reduced-motion: reduce) { .fan-card, .fan:hover .fan-card { transition: none; } }
 .hero-stans .intro { max-width: 30ch; margin: clamp(2.5rem, 5vw, 4rem) auto clamp(3rem, 6vw, 5rem); font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
@@ -1257,3 +1257,8 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
   .fan-card img { filter: grayscale(1) contrast(1.04); transition: filter .5s ease; }
   .fan-card:hover img, .fan-card:focus-visible img { filter: none; }
 }
+@media (max-width: 30rem) { .fan-card { width: 5.2rem; } }
+.fan-card { width: clamp(6rem, 14vw, 12rem); margin-inline: clamp(-.9rem, -1vw, -.4rem); outline: 0; box-shadow: 0 0 0 1px var(--line);
+  transform: rotate(calc((var(--n) - 2) * 5deg)) translateY(calc((var(--n) - 2) * (var(--n) - 2) * .45rem)); }
+.fan:hover .fan-card { transform: rotate(calc((var(--n) - 2) * 7deg)) translate(calc((var(--n) - 2) * 1rem), calc((var(--n) - 2) * (var(--n) - 2) * .6rem)); }
+@media (max-width: 30rem) { .fan-card { width: 4.6rem; } }
