@@ -225,3 +225,37 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   r.addEventListener("focusin", () => { held = true; stop(); }); r.addEventListener("focusout", () => { held = false; start(); });
   start();
 });
+
+/* Home: custom cursor with context labels, and a magnetic red circle */
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero || !matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("custom-cursor");
+  const c = document.createElement("div");
+  c.className = "cursor"; c.setAttribute("aria-hidden", "true");
+  c.innerHTML = '<span class="cursor-dot"></span><span class="cursor-label"></span>';
+  document.body.appendChild(c);
+  const label = c.querySelector(".cursor-label");
+  const zones = [
+    [".hero h1", "hello!"], [".scroll-cue", "this way"], [".card a", "look here"],
+    [".filters button", "pick one"], ["a[href^='mailto:']", "say hi"], ["a, button", ""]];
+  let x = 0, y = 0, flash = null;
+  const set = (t, big) => { if (flash) return; label.textContent = t; c.classList.toggle("has-label", !!t); c.classList.toggle("is-big", big); };
+  addEventListener("mousemove", (e) => {
+    x = e.clientX; y = e.clientY; c.classList.add("is-on");
+    c.style.transform = `translate(${x}px, ${y}px)`;
+    const z = zones.find(([sel]) => e.target.closest && e.target.closest(sel));
+    set(z ? z[1] : "", !!z);
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => c.classList.remove("is-on"));
+  document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
+    clearTimeout(flash); flash = null; set("nice choice", true);
+    flash = setTimeout(() => { flash = null; }, 1100);
+  }));
+  const cue = hero.querySelector(".scroll-cue");
+  if (cue) addEventListener("mousemove", (e) => {
+    const r = cue.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy);
+    cue.style.translate = d < 160 ? `${dx * 0.25}px ${dy * 0.25}px` : "0 0";
+  }, { passive: true });
+})();

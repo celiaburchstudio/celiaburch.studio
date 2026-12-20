@@ -1052,3 +1052,26 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
   .card .logo-card img.s { filter: brightness(0) invert(1); }
   .card a:hover .logo-card img.s, .card a:focus-visible .logo-card img.s { filter: none; }
 }
+
+/* Home: hover descriptor on project cards */
+.card .frame { position: relative; }
+.card .peek { position: absolute; left: .9rem; bottom: .9rem; z-index: 2; padding: .4rem .8rem; border-radius: 999px; background: #fff; color: #111; font-size: .8125rem; line-height: 1.2; letter-spacing: .01em; pointer-events: none; opacity: 0; transform: translateY(.6rem); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
+.card a:hover .peek, .card a:focus-visible .peek { opacity: 1; transform: none; }
+@media (hover: none) { .card .peek { display: none; } }
+
+/* Home: floating red circle */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .scroll-cue { animation: cue-float 3.2s ease-in-out infinite; transition: background-color .2s, color .2s, border-radius .5s cubic-bezier(.2,.7,.2,1), translate .35s cubic-bezier(.2,.7,.2,1); }
+  .hero .scroll-cue:hover { border-radius: 28%; animation-play-state: paused; rotate: 45deg; }
+  .hero .scroll-cue:hover .hand-arrow { rotate: -45deg; }
+}
+@keyframes cue-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+/* Home: custom cursor */
+.cursor { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.cursor.is-on { opacity: 1; }
+.cursor-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--pop); transition: width .25s, height .25s, margin .25s; }
+.cursor.is-big .cursor-dot { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.cursor-label { position: absolute; left: 16px; top: 10px; white-space: nowrap; padding: .3rem .7rem; border-radius: 999px; background: #111; color: #fff; box-shadow: 0 0 0 1.5px #fff; font-size: .8125rem; line-height: 1.2; opacity: 0; transform: scale(.85); transform-origin: left top; transition: opacity .2s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.cursor.has-label .cursor-label { opacity: 1; transform: none; }
+html.custom-cursor, html.custom-cursor a, html.custom-cursor button { cursor: none; }
