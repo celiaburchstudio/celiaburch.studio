@@ -1207,3 +1207,24 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 
 /* Project pages */
 .big { font-weight: 400; }
+
+/* ============ Cohesion pass: one palette, one type scale, flat images ============ */
+:root {
+  --bg: #ffffff; --bg-2: #f3f3f3; --ink: #111111; --ink-2: #6b6b6b; --line: #e3e3e3;
+  --title: clamp(2.4rem, 5.2vw, 4.5rem);
+  --small: .72rem;
+}
+/* One size for every page title */
+.page-hero h1, .project-hero h1, .project-hero.compact h1, .work-head h2 { font-size: var(--title); font-weight: 400; letter-spacing: -0.035em; line-height: 1; }
+.page-hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2.5rem, 5vw, 4rem); }
+/* One small-caps style for every label, number and meta line */
+.label, .label .num, .menu .label, .nav a, .pill, .filters button, .hero-line, .hero-meta, .menu-more, .menu-work .num, .menu-work .mk, .menu-work .my, .card .num, .disciplines .num, .offclock .now-kind, .offclock .now .hand, .facts dt, .project-hero dt, figcaption .num {
+  font-family: var(--sans) !important; font-style: normal !important; font-size: var(--small) !important; letter-spacing: .14em !important; text-transform: uppercase; font-weight: 500;
+}
+.label .num, .card .num, .disciplines .num, .menu-work .num { color: var(--ink-2) !important; }
+/* Flat imagery everywhere: no shadows, no tilt */
+.plate img, .plate .headlines, .video, .staged .plate img, .staged .video, .pan-bay img, .oh-grid img, .embed-frame, .car-window { box-shadow: none !important; border-radius: 0 !important; }
+.offclock .dog img { transform: none; }
+/* Thin rules carry the structure */
+.chapter-head { padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.staged:not(.light) .chapter-head { border-top-color: rgba(255,255,255,.16); }
