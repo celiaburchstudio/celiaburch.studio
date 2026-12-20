@@ -1052,3 +1052,14 @@ em, .serif, .num, .label .num, .card .num, .disciplines .num, figcaption .num, .
   .card .logo-card img.s { filter: brightness(0) invert(1); }
   .card a:hover .logo-card img.s, .card a:focus-visible .logo-card img.s { filter: none; }
 }
+
+/* Home hero: the logo is the headline */
+.hero-logo { padding-top: clamp(1rem, 3vw, 2.5rem); }
+.hero-logo .hero-mark { margin: 0; padding-block: clamp(1.5rem, 4vw, 3rem); border-block: 1px solid var(--ink); }
+.hero-logo .hero-mark img { display: block; width: 100%; height: auto; }
+.hero-logo .hero-row { grid-template-columns: auto 1fr auto; align-items: center; gap: 1.5rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.hero-logo .hero-row .scroll-cue { order: 0; }
+.hero-line, .hero-meta { margin: 0; font-size: clamp(1rem, 1.6vw, 1.25rem); }
+.hero-meta { text-align: right; }
+.home .site-header .brand { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.home.past-hero .site-header .brand { opacity: 1; visibility: visible; }

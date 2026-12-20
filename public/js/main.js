@@ -225,3 +225,10 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   r.addEventListener("focusin", () => { held = true; stop(); }); r.addEventListener("focusout", () => { held = false; start(); });
   start();
 });
+
+/* Home: show the header logo only after the big hero logo scrolls away */
+(() => {
+  const mark = document.querySelector(".hero-mark");
+  if (!mark || !("IntersectionObserver" in window)) { document.body.classList.add("past-hero"); return; }
+  new IntersectionObserver(([e]) => document.body.classList.toggle("past-hero", !e.isIntersecting)).observe(mark);
+})();
