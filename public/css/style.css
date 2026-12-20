@@ -1154,3 +1154,56 @@ html.menu-open { overflow: hidden; }
   .menu:not([hidden]) .menu-work li, .menu:not([hidden]) .menu-more, .menu:not([hidden]) .label { animation: none; }
 }
 @keyframes menu-fade { from { opacity: 0; } }
+
+/* ============ Editorial minimalism, site wide ============ */
+:root {
+  --radius: 0; --radius-sm: 0;
+  --h1: clamp(2.6rem, 7vw, 6.25rem);
+  --h2: clamp(1.75rem, 3.4vw, 2.9rem);
+  --h3: clamp(1.25rem, 2vw, 1.75rem);
+}
+h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+.label, .menu .label { font-size: .7rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+
+/* Nav: plain text, active is underlined */
+.nav { gap: 1.75rem; }
+.nav a, .nav a[aria-current="page"] { padding: .25rem 0; border: 0; border-radius: 0; background: none !important; color: var(--ink) !important; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: var(--line); }
+.nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+.menu-btn { border-radius: 0; border: 0; width: 2.25rem; }
+.menu-btn span { width: 1.35rem; height: 1px; }
+
+/* Buttons become underlined text links */
+.pill, .band .pill, .cta .pill { padding: 0 0 .3rem; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: none !important; color: var(--ink) !important; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+.pill:hover, .cta .pill:hover { color: var(--pop) !important; }
+
+/* Filters: small uppercase toggles */
+.filters { gap: 1.5rem; }
+.filters button, .filters button[aria-pressed="true"] { padding: .25rem 0; border: 0; border-radius: 0; background: none !important; color: var(--ink-2) !important; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; border-bottom: 1px solid transparent; }
+.filters button:hover { color: var(--ink) !important; }
+.filters button[aria-pressed="true"] { color: var(--ink) !important; border-bottom-color: var(--ink); }
+
+/* Home */
+.hero-logo .scroll-cue { width: 3.25rem; height: 3.25rem; }
+.hero-logo .scroll-cue .hand-arrow { width: 1.3rem; height: 1.3rem; }
+.hero-line, .hero-meta { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+.work-head { padding-top: 1.25rem; border-top: 1px solid var(--ink); align-items: baseline; }
+.work-head h2 { font-size: var(--h2); }
+.card .meta { flex-direction: row; align-items: baseline; gap: .9rem; padding-top: .9rem; border-top: 1px solid var(--line); margin-top: .9rem; }
+.card h3, .card .meta h3 { font-size: clamp(1.05rem, 1.4vw, 1.3rem); letter-spacing: -0.01em; font-weight: 400; }
+.card .num { font-size: .7rem; letter-spacing: .12em; margin-right: .9rem; color: var(--ink-2) !important; }
+.card a:hover h3 { color: var(--pop); }
+
+/* Footer call to action */
+.cta h2 { font-size: var(--h2); letter-spacing: -0.03em; line-height: 1; }
+.offclock .dog img, .offclock figure { border-radius: 0; box-shadow: none; }
+
+/* About */
+.page-hero h1 { letter-spacing: -0.035em; line-height: 1; }
+.disciplines li { font-size: clamp(1.1rem, 1.6vw, 1.4rem); font-weight: 400; padding-block: .9rem; }
+.disciplines .num { font-family: var(--sans); font-size: .7rem; letter-spacing: .12em; padding-top: .35em; color: var(--ink-2) !important; }
+.offclock .album .now-title, .offclock .now .now-book { font-size: clamp(1.4rem, 2.2vw, 1.8rem); font-weight: 400; }
+.offclock img, .offclock .album img, .offclock .album.book img { border-radius: 0; box-shadow: none; }
+
+/* Project pages */
+.big { font-weight: 400; }
