@@ -1228,3 +1228,29 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 /* Thin rules carry the structure */
 .chapter-head { padding-top: 1.25rem; border-top: 1px solid var(--line); }
 .staged:not(.light) .chapter-head { border-top-color: rgba(255,255,255,.16); }
+
+/* ============ Home, Stans-inspired: name, fanned work, centered intro, ticker ============ */
+.hero-stans { padding: clamp(2rem, 5vw, 4rem) 0 0; text-align: center; }
+.hero-stans .hero-mark { margin: 0 auto; padding: 0; border: 0; width: min(100%, 44rem); }
+.hero-stans .hero-mark img { width: 100%; }
+.fan { position: relative; display: flex; justify-content: center; margin: clamp(1.5rem, 3vw, 2.5rem) auto 0; padding-block: 1rem 2rem; z-index: 2; }
+.fan-card { display: block; width: clamp(7.5rem, 17vw, 14rem); aspect-ratio: 1; margin-inline: clamp(-1.6rem, -2vw, -.8rem); overflow: hidden; background: var(--bg-2); outline: 6px solid var(--bg);
+  transform: rotate(calc((var(--n) - 1.5) * 7deg)) translateY(calc((var(--n) - 1.5) * (var(--n) - 1.5) * .9rem)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.fan-card img { width: 100%; height: 100%; object-fit: cover; }
+.fan:hover .fan-card { transform: rotate(calc((var(--n) - 1.5) * 10deg)) translate(calc((var(--n) - 1.5) * 1.4rem), calc((var(--n) - 1.5) * (var(--n) - 1.5) * 1.1rem)); }
+.fan-card:hover, .fan-card:focus-visible { transform: rotate(0) translateY(-1rem) scale(1.06) !important; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .fan-card, .fan:hover .fan-card { transition: none; } }
+.hero-stans .intro { max-width: 30ch; margin: clamp(2.5rem, 5vw, 4rem) auto clamp(3rem, 6vw, 5rem); font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.ticker { overflow: hidden; border-block: 1px solid var(--ink); }
+.ticker-track { display: flex; width: max-content; }
+.ticker span { padding: 1.1rem 2.25rem; border-right: 1px solid var(--line); font-size: var(--small); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .ticker-track { animation: ticker 40s linear infinite; } }
+@keyframes ticker { to { transform: translateX(-50%); } }
+#work { margin-top: var(--section); }
+.work-head { border-top: 0; padding-top: 0; }
+.work-head h2 { max-width: 16ch; font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.15; }
+.work-head h2 .serif { color: var(--pop); }
+.look-arrow { display: block; width: 4rem; height: 1rem; margin-top: 1.25rem; color: var(--ink); }
+.home .card img { filter: none !important; }
+.home .card .meta { border-top: 0; margin-top: 0; padding-top: .8rem; }
+.hero-stans { overflow-x: clip; } @media (max-width: 30rem) { .fan-card { width: 6.4rem; } }
