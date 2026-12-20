@@ -1262,3 +1262,4 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
   transform: rotate(calc((var(--n) - 2) * 5deg)) translateY(calc((var(--n) - 2) * (var(--n) - 2) * .45rem)); }
 .fan:hover .fan-card { transform: rotate(calc((var(--n) - 2) * 7deg)) translate(calc((var(--n) - 2) * 1rem), calc((var(--n) - 2) * (var(--n) - 2) * .6rem)); }
 @media (max-width: 30rem) { .fan-card { width: 4.6rem; } }
+.hero-stans .intro { margin-top: clamp(2.5rem, 5vw, 4rem); }
