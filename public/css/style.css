@@ -1293,3 +1293,8 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .work-cue { display: grid; place-items: center; flex: none; width: clamp(2.6rem, 4vw, 3.25rem); height: clamp(2.6rem, 4vw, 3.25rem); border-radius: 50%; }
 .work-cue .hand-arrow { width: 1.2rem; height: 1.2rem; }
 .hero-stans .orbit-stage { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+
+/* Billie: opening image at half width */
+@media (min-width: 48rem) {
+  .staged[style*="#2b3936"] .lead.framed .full { max-width: 50%; }
+}
