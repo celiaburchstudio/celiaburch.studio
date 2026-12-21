@@ -1314,3 +1314,6 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
   .id-cw { grid-template-rows: repeat(2, minmax(0, 1fr)); }
   .id-stack { grid-template-rows: 482fr 635fr; }
 }
+
+/* Hide the Netlify badge that the host injects for visitors */
+#nl-badge-frame { display: none !important; }
