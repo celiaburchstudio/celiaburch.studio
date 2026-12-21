@@ -1317,3 +1317,22 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 
 /* Hide the Netlify badge that the host injects for visitors */
 #nl-badge-frame { display: none !important; }
+
+/* Menu: red panel, project names only */
+.menu { background: var(--pop); color: #111; }
+.menu-inner { grid-template-columns: 1fr !important; }
+.menu .label, .menu-work .num { color: #111; opacity: .7; }
+.menu-work { border-top-color: #111; }
+.menu-work li { border-bottom-color: rgba(17,17,17,.25); }
+.menu-work a { grid-template-columns: 2.5rem 1fr !important; color: #111; font-size: clamp(1.4rem, 2.6vw, 2.2rem); }
+@media (max-width: 40rem) { .menu-work a { grid-template-columns: 2rem 1fr !important; } }
+.menu-work a:hover .mt, .menu-work a:focus-visible .mt { color: #fff; }
+.menu-work a[aria-current="page"] .mt { color: #111; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+.menu-more a { color: #111; }
+.menu-more a:hover { color: #fff; }
+.menu-work a:focus-visible, .menu-more a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+.menu-peek { display: none !important; }
+html.menu-open .site-header { background: var(--pop); backdrop-filter: none; -webkit-backdrop-filter: none; }
+html.menu-open .site-header, html.menu-open .site-header a, html.menu-open .menu-btn { color: #111; }
+html.menu-open .menu-btn { border-color: #111; }
+.menu .menu-work .num, .menu .label { color: #111 !important; opacity: 1; }
