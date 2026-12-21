@@ -264,3 +264,26 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
     menu.querySelectorAll("[data-cover]").forEach((a) => { new Image().src = a.dataset.cover; }); });
   menu.querySelector(".menu-work").addEventListener("mouseleave", () => peek.classList.remove("is-on"));
 })();
+
+/* Home cover: project images orbit the name on an ellipse; hover or focus pauses; reduced motion holds them still */
+(() => {
+  const stage = document.querySelector(".orbit-stage"); if (!stage) return;
+  const orbs = [...stage.querySelectorAll(".orb")]; if (!orbs.length) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rx = 0, ry = 0, t = 0, paused = false, last = performance.now(), visible = true;
+  const size = () => { const r = stage.getBoundingClientRect(), o = orbs[0].offsetWidth;
+    rx = Math.min(r.width / 2 - o / 2 - 4, r.width * 0.47); ry = r.height / 2 - o / 2 - 2; };
+  const place = () => { const n = orbs.length;
+    orbs.forEach((el, i) => { const a = t + (i / n) * Math.PI * 2;
+      const x = Math.cos(a) * rx, y = Math.sin(a) * ry, s = 0.82 + 0.18 * (Math.sin(a) + 1) / 2;
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`; }); };
+  size(); place(); addEventListener("resize", () => { size(); place(); });
+  if (still) return;
+  stage.addEventListener("mouseover", (e) => { if (e.target.closest(".orb")) paused = true; });
+  stage.addEventListener("mouseout", (e) => { if (e.target.closest(".orb")) paused = false; });
+  stage.addEventListener("focusin", () => { paused = true; }); stage.addEventListener("focusout", () => { paused = false; });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+  const tick = (now) => { const dt = Math.min(now - last, 50); last = now;
+    if (!paused && visible && !document.hidden) { t += dt * 0.00012; place(); } requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+})();

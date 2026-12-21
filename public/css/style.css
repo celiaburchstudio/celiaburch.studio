@@ -1275,3 +1275,15 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .hero-stans .scroll-cue .hand-arrow { width: 1.4rem; height: 1.4rem; }
 .ticker { background: var(--pop); border-color: var(--pop); }
 .ticker span { color: #111; border-right-color: rgba(17,17,17,.25); font-weight: 600; }
+
+/* Home cover: project images circling the name */
+.orbit-stage { position: relative; padding-block: clamp(5.5rem, 11vw, 9rem); }
+.orbit-stage .hero-mark { position: relative; z-index: 2; }
+.orbit { position: absolute; inset: 0; z-index: 1; }
+.orb { position: absolute; left: 50%; top: 50%; width: clamp(3.4rem, 7vw, 6.25rem); aspect-ratio: 1; margin: calc(clamp(3.4rem, 7vw, 6.25rem) / -2) 0 0 calc(clamp(3.4rem, 7vw, 6.25rem) / -2); overflow: hidden; box-shadow: 0 0 0 1px var(--line); background: var(--bg-2); will-change: transform; }
+.orb img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.04); transition: filter .4s; }
+.orb:hover img, .orb:focus-visible img { filter: none; }
+.orb:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; }
+.hero-stans { padding-top: clamp(.5rem, 2vw, 1.5rem); }
+.hero-stans .intro { margin-top: clamp(1rem, 2vw, 1.5rem); }
+@media (max-width: 40rem) { .orbit { display: none; } .orbit-stage { padding-block: 1rem; } }
