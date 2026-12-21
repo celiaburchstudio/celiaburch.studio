@@ -1301,3 +1301,16 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 /* Three column plate (brochure pages) */
 .plate.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 48rem) { .plate.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Identity sheets: one large piece beside a grid or stack */
+.id-grid { display: grid; gap: clamp(.75rem, 1.5vw, 1.25rem); }
+.id-grid figure { margin: 0; }
+.id-grid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.id-cw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 1.5vw, 1.25rem); }
+.id-stack { display: grid; gap: clamp(.75rem, 1.5vw, 1.25rem); }
+@media (min-width: 64rem) {
+  .id-grid { grid-template-columns: minmax(0, 931fr) minmax(0, 1329fr); align-items: stretch; }
+  .id-grid:has(.id-stack) { grid-template-columns: minmax(0, 1511fr) minmax(0, 895fr); }
+  .id-cw { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .id-stack { grid-template-rows: 482fr 635fr; }
+}
