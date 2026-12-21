@@ -1287,3 +1287,9 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 .hero-stans { padding-top: clamp(.5rem, 2vw, 1.5rem); }
 .hero-stans .intro { margin-top: clamp(1rem, 2vw, 1.5rem); }
 @media (max-width: 40rem) { .orbit { display: none; } .orbit-stage { padding-block: 1rem; } }
+
+/* Arrow beside Selected work */
+.work-title-row { display: flex; align-items: center; gap: clamp(.9rem, 2vw, 1.4rem); }
+.work-cue { display: grid; place-items: center; flex: none; width: clamp(2.6rem, 4vw, 3.25rem); height: clamp(2.6rem, 4vw, 3.25rem); border-radius: 50%; }
+.work-cue .hand-arrow { width: 1.2rem; height: 1.2rem; }
+.hero-stans .orbit-stage { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
