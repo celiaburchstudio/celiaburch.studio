@@ -1296,4 +1296,4 @@ h1, h2, h3 { font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
 
 
 /* Billie guidelines: the cover is a single page, shown at half width */
-.rot-slide img[src*="billie/sg-01"] { width: 50%; margin-inline: auto; }
+.rot-slide img[src*="billie/sg-01"], .rot-slide img[src*="billie/sg-11"] { width: 50%; margin-inline: auto; }
