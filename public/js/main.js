@@ -272,11 +272,11 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let rx = 0, ry = 0, t = 0, paused = false, last = performance.now(), visible = true;
   const size = () => { const r = stage.getBoundingClientRect(), o = orbs[0].offsetWidth;
-    rx = Math.min(r.width / 2 - o / 2 - 4, r.width * 0.47); ry = r.height / 2 - o / 2 - 2; };
+    rx = Math.min(r.width / 2 - o / 2 - 4, r.width * 0.44); ry = r.height / 2 - o * 0.625 - 2; };
   const place = () => { const n = orbs.length;
     orbs.forEach((el, i) => { const a = t + (i / n) * Math.PI * 2;
-      const x = Math.cos(a) * rx, y = Math.sin(a) * ry, s = 0.82 + 0.18 * (Math.sin(a) + 1) / 2;
-      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${s.toFixed(3)})`; }); };
+      const x = Math.cos(a) * rx, y = Math.sin(a) * ry, d = (Math.sin(a) + 1) / 2;
+      el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`; el.style.opacity = (0.45 + 0.55 * d).toFixed(3); }); };
   size(); place(); addEventListener("resize", () => { size(); place(); });
   if (still) return;
   stage.addEventListener("mouseover", (e) => { if (e.target.closest(".orb")) paused = true; });
@@ -284,6 +284,6 @@ document.querySelectorAll("[data-rotator]").forEach((r) => {
   stage.addEventListener("focusin", () => { paused = true; }); stage.addEventListener("focusout", () => { paused = false; });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
   const tick = (now) => { const dt = Math.min(now - last, 50); last = now;
-    if (!paused && visible && !document.hidden) { t += dt * 0.00012; place(); } requestAnimationFrame(tick); };
+    if (!paused && visible && !document.hidden) { t += dt * 0.00007; place(); } requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
 })();

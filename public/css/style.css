@@ -1336,3 +1336,10 @@ html.menu-open .site-header { background: var(--pop); backdrop-filter: none; -we
 html.menu-open .site-header, html.menu-open .site-header a, html.menu-open .menu-btn { color: #111; }
 html.menu-open .menu-btn { border-color: #111; }
 .menu .menu-work .num, .menu .label { color: #111 !important; opacity: 1; }
+
+/* Home cover, refined: a calm ring of equal portrait tiles, the back of the ring softly faded */
+.orbit-stage { padding-block: clamp(6.5rem, 13vw, 10.5rem); }
+.orb { --o: clamp(2.9rem, 4.6vw, 4.4rem); width: var(--o); aspect-ratio: 4 / 5; margin: calc(var(--o) * -0.625) 0 0 calc(var(--o) / -2); box-shadow: none; transition: opacity .6s; }
+.orb img { filter: grayscale(1) contrast(1.02) brightness(1.04); }
+.orbit:hover .orb { opacity: .35 !important; }
+.orbit .orb:hover, .orbit .orb:focus-visible { opacity: 1 !important; }
