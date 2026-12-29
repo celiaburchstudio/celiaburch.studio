@@ -1380,3 +1380,19 @@ html.menu-open .menu-btn { border-color: #111; }
 .hs-meta > div:nth-child(1) { grid-column: 1 / span 6; }
 .hs-meta > div:nth-child(2) { grid-column: 10 / span 3; }
 @media (max-width: 40rem) { .hs-meta > div:nth-child(n) { grid-column: auto; } }
+
+/* Home cover: typeset name spread edge to edge on the grid */
+.hero-type { margin: 0; font-family: "Schibsted Grotesk", system-ui, sans-serif; font-weight: 400; text-transform: uppercase; font-size: clamp(2.1rem, 8.2vw, 8.6rem); line-height: .98; letter-spacing: -0.035em; color: var(--ink); }
+.hero-swiss .hero-type .ht-line { display: flex; justify-content: space-between; gap: .4em; }
+.hero-swiss .hero-type .ht-center { justify-content: center; }
+.hero-type .ht-line > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-type .ht-line > span { animation: ht-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-type .ht-line:nth-child(2) > span { animation-delay: .12s; }
+  .hero-type .ht-line:nth-child(3) > span { animation-delay: .24s; }
+  @keyframes ht-in { from { opacity: 0; transform: translateY(.25em); } }
+}
+.hero-swiss .hero-type { display: block; width: 100%; }
+@media (max-width: 40rem) { .hero-type { font-size: 8.4vw; letter-spacing: -0.04em; } }
+.hero.hero-stans h1.hero-type { font-size: clamp(2.1rem, 8.2vw, 8.6rem); line-height: .98; letter-spacing: -0.035em; }
+@media (max-width: 40rem) { .hero.hero-stans h1.hero-type { font-size: 8vw; letter-spacing: -0.04em; } }
